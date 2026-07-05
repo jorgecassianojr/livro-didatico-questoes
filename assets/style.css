@@ -1,0 +1,374 @@
+/* ============================================================
+   livro-didatico-erros — v3 "Edição Editorial Premium"
+   Light (papel) por padrão · Dark (edição noturna navy/âmbar)
+   Fraunces (display) · Source Serif 4 (leitura) · Archivo (rótulos)
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Source+Serif+4:opsz,ital,wght@8..60,0,400;8..60,0,600;8..60,1,400&family=Archivo:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Papel e tinta */
+  --paper: #F9F5EC;
+  --paper2: #F1EAD9;
+  --surface: #FFFDF7;
+  --ink: #2A241A;
+  --ink2: #6B6152;
+  --rule: #E3D9C4;
+  --rule-strong: #C9BC9E;
+
+  /* Identidade: bronze/ouro + navy */
+  --accent: #9C6B1D;
+  --accent2: #C08A2D;
+  --gold-bg: rgba(201,146,35,0.16);
+  --gold-glow: none;
+  --navy: #243B63;
+  --navy-soft: rgba(36,59,99,0.07);
+
+  /* Semânticas */
+  --red: #A93F2E;
+  --red-soft: rgba(169,63,46,0.07);
+  --green: #3E7A4E;
+  --green-soft: rgba(62,122,78,0.08);
+  --blue: #2F5D8A;
+  --blue-soft: rgba(47,93,138,0.07);
+  --orange: #B36A1F;
+  --orange-soft: rgba(179,106,31,0.08);
+
+  --shadow: 0 1px 3px rgba(42,36,26,0.06), 0 8px 28px rgba(42,36,26,0.05);
+  --radius: 4px;
+
+  /* Tipografia */
+  --f-display: 'Fraunces', 'Georgia', serif;
+  --f-body: 'Source Serif 4', 'Georgia', serif;
+  --f-ui: 'Archivo', 'Segoe UI', sans-serif;
+}
+
+/* ---- Edição noturna (herda o navy/âmbar do tema clássico) ---- */
+body.dark {
+  --paper: #131A2C;
+  --paper2: #0F1524;
+  --surface: #1A2340;
+  --ink: #E8E2D2;
+  --ink2: #A89F8C;
+  --rule: #2A3555;
+  --rule-strong: #3A4570;
+  --accent: #E3A93C;
+  --accent2: #C98F2A;
+  --gold-bg: rgba(255,205,90,0.14);
+  --gold-glow: 0 0 12px rgba(227,169,60,0.35);
+  --navy: #8FB0E0;
+  --navy-soft: rgba(143,176,224,0.08);
+  --red: #E07B6A;
+  --red-soft: rgba(224,123,106,0.08);
+  --green: #7CBF8C;
+  --green-soft: rgba(124,191,140,0.08);
+  --blue: #7FA9D9;
+  --blue-soft: rgba(127,169,217,0.08);
+  --orange: #E09A4E;
+  --orange-soft: rgba(224,154,78,0.09);
+  --shadow: 0 1px 3px rgba(0,0,0,0.35), 0 10px 30px rgba(0,0,0,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+}
+
+body {
+  font-family: var(--f-body);
+  font-size: 1.06rem;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.78;
+  padding: 48px 24px 60px;
+  max-width: 780px;
+  margin: 0 auto;
+  transition: background .3s, color .3s;
+}
+
+::selection { background: var(--gold-bg); }
+
+/* ---- Barra de progresso de leitura ---- */
+#prog { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--accent),var(--accent2)); z-index:9999; transition:width .15s; }
+
+/* ============================================================
+   FRONTISPÍCIO (cabeçalho do livro)
+   ============================================================ */
+.frontis { text-align:center; margin-bottom:40px; padding-bottom:32px; border-bottom:3px double var(--rule-strong); }
+.frontis-eyebrow {
+  font-family:var(--f-ui); font-size:.72rem; font-weight:600; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:18px;
+}
+h1 {
+  font-family:var(--f-display); font-weight:600; font-size:2.3rem; line-height:1.2;
+  color:var(--ink); margin-bottom:14px; letter-spacing:-0.01em;
+}
+.subtitle { font-size:1rem; font-style:italic; color:var(--ink2); margin-bottom:20px; }
+.subtitle strong { color:var(--accent); font-style:normal; }
+.badges { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+.badge-top {
+  font-family:var(--f-ui); font-size:.7rem; font-weight:600; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink2); padding:5px 14px;
+  border:1px solid var(--rule-strong); border-radius:2px; background:var(--surface);
+}
+
+/* ---- Toolbar discreta ---- */
+.toolbar { display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap; margin:26px 0 8px; }
+.toolbar button, .toolbar input {
+  font-family:var(--f-ui); font-size:.78rem; font-weight:500;
+  background:var(--surface); color:var(--ink2);
+  border:1px solid var(--rule); border-radius:3px; padding:6px 12px; cursor:pointer;
+  transition: color .15s, border-color .15s;
+}
+.toolbar button:hover { color:var(--accent); border-color:var(--accent); }
+.toolbar button:focus-visible, .toolbar input:focus-visible, .nav-bar a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.toolbar input { width:190px; cursor:text; }
+.toolbar input::placeholder { color:var(--ink2); opacity:.7; }
+
+/* ============================================================
+   SUMÁRIO (índice com pontilhado, como livro impresso)
+   ============================================================ */
+.sumario { margin:34px 0 46px; }
+.sumario h2 {
+  font-family:var(--f-ui); font-size:.78rem; font-weight:700; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--navy); text-align:center; margin-bottom:18px;
+}
+.sumario ol { list-style:none; }
+.sumario li { margin:2px 0; }
+.sumario a {
+  display:flex; align-items:baseline; gap:10px; text-decoration:none;
+  color:var(--ink); padding:7px 4px; border-radius:3px; font-size:.98rem;
+}
+.sumario a:hover { background:var(--navy-soft); color:var(--accent); }
+.sumario .toc-num { font-family:var(--f-display); font-weight:600; color:var(--accent); min-width:2ch; }
+.sumario .toc-dots { flex:1; border-bottom:1.5px dotted var(--rule-strong); transform:translateY(-4px); }
+.sumario .toc-badge { font-size:.85rem; }
+.sumario .toc-extra a { color:var(--navy); font-style:italic; }
+.nav-bar { display:none; } /* legado — substituída pelo sumário */
+
+/* ============================================================
+   CAPÍTULO — abertura editorial (assinatura visual)
+   ============================================================ */
+.chapter-card { margin:64px 0; }
+.chapter-card.reviewed { opacity:.4; }
+
+.ch-header { position:relative; margin-bottom:10px; padding-top:26px; border-top:1px solid var(--rule-strong); }
+.ch-num {
+  font-family:var(--f-display); font-weight:300; font-size:4.6rem; line-height:.9;
+  color:var(--accent); display:block; margin-bottom:6px; letter-spacing:-0.02em;
+}
+.ch-num::before { content:"Capítulo "; font-family:var(--f-ui); font-size:.7rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--ink2); display:block; margin-bottom:10px; }
+.ch-title {
+  font-family:var(--f-display); font-weight:600; font-size:1.7rem; line-height:1.25;
+  color:var(--ink); display:block; max-width:34ch;
+}
+
+/* Carimbo de gravidade — marca de editor */
+.badge {
+  position:absolute; top:34px; right:0;
+  font-family:var(--f-ui); font-size:.66rem; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; padding:6px 12px; border:2px solid; border-radius:3px;
+  transform:rotate(3deg); background:transparent; white-space:nowrap;
+}
+.g-alta  { color:var(--red);    border-color:var(--red);    background:var(--red-soft); }
+.g-media { color:var(--orange); border-color:var(--orange); background:var(--orange-soft); }
+.g-baixa { color:var(--green);  border-color:var(--green);  background:var(--green-soft); }
+
+.ch-meta {
+  display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 6px;
+  font-family:var(--f-ui); font-size:.78rem; color:var(--ink2);
+}
+.ch-meta span { display:flex; align-items:center; gap:5px; }
+
+/* ---- Corpo do capítulo (colapsável, aberto por padrão) ---- */
+details.ch-body { border:none; }
+details.ch-body summary {
+  cursor:pointer; list-style:none; font-family:var(--f-ui); font-size:.75rem;
+  font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2);
+  padding:6px 0 14px;
+}
+details.ch-body summary::-webkit-details-marker { display:none; }
+details.ch-body summary::before { content:"▸ "; color:var(--accent); }
+details.ch-body[open] summary::before { content:"▾ "; }
+details.ch-body summary:hover { color:var(--accent); }
+
+/* ============================================================
+   SEÇÕES — rótulos em versalete com filete
+   ============================================================ */
+section { margin-bottom:34px; }
+section h4 {
+  font-family:var(--f-ui); font-size:.76rem; font-weight:700; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--navy); margin-bottom:14px;
+  display:flex; align-items:center; gap:10px;
+}
+section h4::after { content:""; flex:1; border-bottom:1px solid var(--rule); }
+
+/* S1 — texto corrido com capitular */
+.conteudo-box { font-size:1.04rem; line-height:1.85; }
+.conteudo-box p { margin-bottom:14px; }
+.conteudo-box p:last-child { margin-bottom:0; }
+.conteudo-box > p:first-of-type::first-letter {
+  font-family:var(--f-display); font-weight:600; font-size:3.4em; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent);
+}
+.conteudo-box ul, .conteudo-box ol { margin:0 0 14px 22px; }
+.conteudo-box li { margin-bottom:6px; }
+
+/* S2 — dispositivos legais / fundamentos técnicos */
+.legal {
+  background:var(--surface); border-left:3px solid var(--accent);
+  padding:18px 22px; margin-bottom:14px; box-shadow:var(--shadow); border-radius:0 var(--radius) var(--radius) 0;
+  font-size:.98rem;
+}
+.legal-title {
+  font-family:var(--f-ui); font-size:.8rem; font-weight:700; letter-spacing:.06em;
+  color:var(--accent); margin-bottom:10px; text-transform:uppercase;
+}
+.legal em { font-style:italic; color:var(--ink); }
+.legal mark, .conteudo-box mark, .explicacao mark {
+  background:var(--gold-bg); color:var(--accent); font-weight:700;
+  padding:1px 5px; border-radius:3px; box-shadow:var(--gold-glow);
+}
+.legal .explicacao {
+  margin-top:14px; padding-top:12px; border-top:1px dashed var(--rule-strong);
+  font-size:.94rem; color:var(--ink2); font-style:normal;
+}
+.legal .explicacao::before {
+  content:"Em outras palavras"; display:block; font-family:var(--f-ui); font-size:.68rem;
+  font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--navy); margin-bottom:6px;
+}
+
+/* S3 — tabelas comparativas */
+.compilado-box { overflow-x:auto; }
+table.comp, table.confuse-comp, table.mapa {
+  width:100%; border-collapse:collapse; margin:8px 0 14px;
+  font-family:var(--f-ui); font-size:.87rem; line-height:1.55;
+  background:var(--surface); box-shadow:var(--shadow); border-radius:var(--radius); overflow:hidden;
+}
+table.comp th, table.confuse-comp th, table.mapa th {
+  font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  text-align:left; padding:11px 14px; border-bottom:2px solid;
+}
+table.comp td, table.confuse-comp td, table.mapa td { padding:10px 14px; border-bottom:1px solid var(--rule); vertical-align:top; }
+table.comp tr:last-child td, table.confuse-comp tr:last-child td, table.mapa tr:last-child td { border-bottom:none; }
+table.comp th { color:var(--navy); border-color:var(--navy); background:var(--navy-soft); }
+table.comp tr:nth-child(even) td { background:var(--navy-soft); }
+table.confuse-comp th { color:var(--red); border-color:var(--red); background:var(--red-soft); }
+table.confuse-comp tr:nth-child(even) td { background:var(--red-soft); }
+table.mapa th { color:var(--accent); border-color:var(--accent); background:var(--gold-bg); }
+
+/* S4 — pegadinhas da banca */
+.dicas-box { display:flex; flex-direction:column; gap:10px; }
+.dica-item {
+  background:var(--orange-soft); border-left:3px solid var(--orange);
+  padding:13px 18px; border-radius:0 var(--radius) var(--radius) 0; font-size:.97rem;
+}
+.dica-item strong { color:var(--orange); }
+
+/* S5 — pontos de confusão */
+.confuse-box { display:flex; flex-direction:column; gap:10px; }
+.confuse-item {
+  background:var(--red-soft); border-left:3px solid var(--red);
+  padding:13px 18px; border-radius:0 var(--radius) var(--radius) 0; font-size:.97rem;
+}
+.confuse-item .wrong-label { color:var(--red); font-weight:700; }
+.confuse-item .right-label { color:var(--green); font-weight:700; }
+
+/* S6 — resumo do capítulo */
+.resumo-box {
+  background:var(--navy-soft); border:1px solid var(--rule);
+  padding:20px 24px; border-radius:var(--radius);
+}
+.resumo-box ul { list-style:none; }
+.resumo-box li { padding:5px 0; font-size:.97rem; border-bottom:1px dotted var(--rule); }
+.resumo-box li:last-child { border-bottom:none; }
+
+.rev-check {
+  display:flex; justify-content:flex-end; align-items:center; gap:6px;
+  font-family:var(--f-ui); font-size:.75rem; color:var(--ink2); padding-top:10px;
+}
+.rev-check input { accent-color:var(--green); }
+
+/* ---- Complemento (conteúdo adicionado pelo autor) ---- */
+.complemento {
+  background:var(--blue-soft); border:1px dashed var(--blue);
+  padding:14px 18px; border-radius:var(--radius); margin:12px 0; font-size:.95rem;
+}
+.complemento::before {
+  content:"Complemento do autor"; display:block; font-family:var(--f-ui); font-size:.66rem;
+  font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin-bottom:6px;
+}
+
+/* ============================================================
+   BLOCOS ESPECIAIS — Diagnóstico e Arsenal
+   ============================================================ */
+.special-block, .arsenal-block {
+  background:var(--surface); border:1px solid var(--rule-strong);
+  border-top:4px solid var(--accent); border-radius:var(--radius);
+  padding:32px 34px; margin:52px 0; box-shadow:var(--shadow);
+}
+.arsenal-block { border-top-color:var(--navy); }
+.special-block h2, .arsenal-block h2 {
+  font-family:var(--f-display); font-weight:600; font-size:1.45rem; margin-bottom:18px; color:var(--ink);
+}
+.special-block h3, .arsenal-block h3 {
+  font-family:var(--f-ui); font-size:.76rem; font-weight:700; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--navy); margin:22px 0 12px;
+  display:flex; align-items:center; gap:10px;
+}
+.special-block h3::after, .arsenal-block h3::after { content:""; flex:1; border-bottom:1px solid var(--rule); }
+.arsenal-section { margin-bottom:8px; }
+
+.prio-box {
+  display:inline-block; font-family:var(--f-ui); font-size:.66rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; padding:3px 10px; border-radius:2px; border:1.5px solid;
+}
+.prio-max  { color:var(--red);    border-color:var(--red);    background:var(--red-soft); }
+.prio-high { color:var(--orange); border-color:var(--orange); background:var(--orange-soft); }
+.prio-med  { color:var(--green);  border-color:var(--green);  background:var(--green-soft); }
+
+.validation-box {
+  background:var(--surface); border:2px solid var(--accent); border-radius:var(--radius);
+  padding:28px; margin:40px 0; text-align:center; box-shadow:var(--shadow);
+}
+.validation-box h2 { font-family:var(--f-display); color:var(--accent); margin-bottom:12px; }
+
+/* ---- Navegação entre partes ---- */
+.part-nav {
+  display:flex; justify-content:center; gap:10px; margin:28px 0; padding:14px;
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  font-family:var(--f-ui); font-size:.85rem;
+}
+.part-nav a, .part-nav .current { padding:6px 16px; border-radius:3px; font-weight:600; text-decoration:none; }
+.part-nav a { color:var(--accent); border:1px solid var(--rule-strong); }
+.part-nav a:hover { border-color:var(--accent); background:var(--gold-bg); }
+.part-nav .current { background:var(--accent); color:var(--paper); }
+
+/* ---- Genéricos ---- */
+strong { color:inherit; font-weight:700; }
+.conteudo-box strong, .dica-item strong em, .legal strong { color:var(--accent); }
+a { color:var(--accent); }
+footer { text-align:center; padding:28px 0 0; margin-top:56px; border-top:3px double var(--rule-strong); font-family:var(--f-ui); font-size:.75rem; color:var(--ink2); }
+
+/* ---- Impressão ---- */
+@media print {
+  body { background:#fff; color:#1a1a1a; max-width:100%; padding:0; font-size:10.5pt; }
+  #prog, .toolbar, .rev-check, .part-nav { display:none !important; }
+  .chapter-card, .special-block, .arsenal-block, .legal, table { break-inside:avoid; box-shadow:none; }
+  details.ch-body { display:block; }
+  details.ch-body summary { display:none; }
+  details.ch-body > * { display:block; }
+  .ch-num { font-size:3rem; }
+  a { color:inherit; text-decoration:none; }
+}
+
+/* ---- Responsivo ---- */
+@media (max-width:640px) {
+  body { padding:28px 16px 40px; font-size:1rem; }
+  h1 { font-size:1.7rem; }
+  .ch-num { font-size:3.2rem; }
+  .ch-title { font-size:1.35rem; }
+  .badge { position:static; display:inline-block; margin-top:10px; transform:rotate(0); }
+  .special-block, .arsenal-block { padding:22px 18px; }
+}

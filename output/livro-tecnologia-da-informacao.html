@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TI para Concursos Fiscais — Livro Didático de Erros · Vol. 1</title>
+<style>/* ============================================================
+   livro-didatico-erros — v3 "Edição Editorial Premium"
+   Light (papel) por padrão · Dark (edição noturna navy/âmbar)
+   Fraunces (display) · Source Serif 4 (leitura) · Archivo (rótulos)
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Source+Serif+4:opsz,ital,wght@8..60,0,400;8..60,0,600;8..60,1,400&family=Archivo:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Papel e tinta */
+  --paper: #F9F5EC;
+  --paper2: #F1EAD9;
+  --surface: #FFFDF7;
+  --ink: #2A241A;
+  --ink2: #6B6152;
+  --rule: #E3D9C4;
+  --rule-strong: #C9BC9E;
+
+  /* Identidade: bronze/ouro + navy */
+  --accent: #9C6B1D;
+  --accent2: #C08A2D;
+  --gold-bg: rgba(201,146,35,0.16);
+  --gold-glow: none;
+  --navy: #243B63;
+  --navy-soft: rgba(36,59,99,0.07);
+
+  /* Semânticas */
+  --red: #A93F2E;
+  --red-soft: rgba(169,63,46,0.07);
+  --green: #3E7A4E;
+  --green-soft: rgba(62,122,78,0.08);
+  --blue: #2F5D8A;
+  --blue-soft: rgba(47,93,138,0.07);
+  --orange: #B36A1F;
+  --orange-soft: rgba(179,106,31,0.08);
+
+  --shadow: 0 1px 3px rgba(42,36,26,0.06), 0 8px 28px rgba(42,36,26,0.05);
+  --radius: 4px;
+
+  /* Tipografia */
+  --f-display: 'Fraunces', 'Georgia', serif;
+  --f-body: 'Source Serif 4', 'Georgia', serif;
+  --f-ui: 'Archivo', 'Segoe UI', sans-serif;
+}
+
+/* ---- Edição noturna (herda o navy/âmbar do tema clássico) ---- */
+body.dark {
+  --paper: #131A2C;
+  --paper2: #0F1524;
+  --surface: #1A2340;
+  --ink: #E8E2D2;
+  --ink2: #A89F8C;
+  --rule: #2A3555;
+  --rule-strong: #3A4570;
+  --accent: #E3A93C;
+  --accent2: #C98F2A;
+  --gold-bg: rgba(255,205,90,0.14);
+  --gold-glow: 0 0 12px rgba(227,169,60,0.35);
+  --navy: #8FB0E0;
+  --navy-soft: rgba(143,176,224,0.08);
+  --red: #E07B6A;
+  --red-soft: rgba(224,123,106,0.08);
+  --green: #7CBF8C;
+  --green-soft: rgba(124,191,140,0.08);
+  --blue: #7FA9D9;
+  --blue-soft: rgba(127,169,217,0.08);
+  --orange: #E09A4E;
+  --orange-soft: rgba(224,154,78,0.09);
+  --shadow: 0 1px 3px rgba(0,0,0,0.35), 0 10px 30px rgba(0,0,0,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+}
+
+body {
+  font-family: var(--f-body);
+  font-size: 1.06rem;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.78;
+  padding: 48px 24px 60px;
+  max-width: 780px;
+  margin: 0 auto;
+  transition: background .3s, color .3s;
+}
+
+::selection { background: var(--gold-bg); }
+
+/* ---- Barra de progresso de leitura ---- */
+#prog { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--accent),var(--accent2)); z-index:9999; transition:width .15s; }
+
+/* ============================================================
+   FRONTISPÍCIO (cabeçalho do livro)
+   ============================================================ */
+.frontis { text-align:center; margin-bottom:40px; padding-bottom:32px; border-bottom:3px double var(--rule-strong); }
+.frontis-eyebrow {
+  font-family:var(--f-ui); font-size:.72rem; font-weight:600; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:18px;
+}
+h1 {
+  font-family:var(--f-display); font-weight:600; font-size:2.3rem; line-height:1.2;
+  color:var(--ink); margin-bottom:14px; letter-spacing:-0.01em;
+}
+.subtitle { font-size:1rem; font-style:italic; color:var(--ink2); margin-bottom:20px; }
+.subtitle strong { color:var(--accent); font-style:normal; }
+.badges { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+.badge-top {
+  font-family:var(--f-ui); font-size:.7rem; font-weight:600; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink2); padding:5px 14px;
+  border:1px solid var(--rule-strong); border-radius:2px; background:var(--surface);
+}
+
+/* ---- Toolbar discreta ---- */
+.toolbar { display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap; margin:26px 0 8px; }
+.toolbar button, .toolbar input {
+  font-family:var(--f-ui); font-size:.78rem; font-weight:500;
+  background:var(--surface); color:var(--ink2);
+  border:1px solid var(--rule); border-radius:3px; padding:6px 12px; cursor:pointer;
+  transition: color .15s, border-color .15s;
+}
+.toolbar button:hover { color:var(--accent); border-color:var(--accent); }
+.toolbar button:focus-visible, .toolbar input:focus-visible, .nav-bar a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.toolbar input { width:190px; cursor:text; }
+.toolbar input::placeholder { color:var(--ink2); opacity:.7; }
+
+/* ============================================================
+   SUMÁRIO (índice com pontilhado, como livro impresso)
+   ============================================================ */
+.sumario { margin:34px 0 46px; }
+.sumario h2 {
+  font-family:var(--f-ui); font-size:.78rem; font-weight:700; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--navy); text-align:center; margin-bottom:18px;
+}
+.sumario ol { list-style:none; }
+.sumario li { margin:2px 0; }
+.sumario a {
+  display:flex; align-items:baseline; gap:10px; text-decoration:none;
+  color:var(--ink); padding:7px 4px; border-radius:3px; font-size:.98rem;
+}
+.sumario a:hover { background:var(--navy-soft); color:var(--accent); }
+.sumario .toc-num { font-family:var(--f-display); font-weight:600; color:var(--accent); min-width:2ch; }
+.sumario .toc-dots { flex:1; border-bottom:1.5px dotted var(--rule-strong); transform:translateY(-4px); }
+.sumario .toc-badge { font-size:.85rem; }
+.sumario .toc-extra a { color:var(--navy); font-style:italic; }
+.nav-bar { display:none; } /* legado — substituída pelo sumário */
+
+/* ============================================================
+   CAPÍTULO — abertura editorial (assinatura visual)
+   ============================================================ */
+.chapter-card { margin:64px 0; }
+.chapter-card.reviewed { opacity:.4; }
+
+.ch-header { position:relative; margin-bottom:10px; padding-top:26px; border-top:1px solid var(--rule-strong); }
+.ch-num {
+  font-family:var(--f-display); font-weight:300; font-size:4.6rem; line-height:.9;
+  color:var(--accent); display:block; margin-bottom:6px; letter-spacing:-0.02em;
+}
+.ch-num::before { content:"Capítulo "; font-family:var(--f-ui); font-size:.7rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--ink2); display:block; margin-bottom:10px; }
+.ch-title {
+  font-family:var(--f-display); font-weight:600; font-size:1.7rem; line-height:1.25;
+  color:var(--ink); display:block; max-width:34ch;
+}
+
+/* Carimbo de gravidade — marca de editor */
+.badge {
+  position:absolute; top:34px; right:0;
+  font-family:var(--f-ui); font-size:.66rem; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; padding:6px 12px; border:2px solid; border-radius:3px;
+  transform:rotate(3deg); background:transparent; white-space:nowrap;
+}
+.g-alta  { color:var(--red);    border-color:var(--red);    background:var(--red-soft); }
+.g-media { color:var(--orange); border-color:var(--orange); background:var(--orange-soft); }
+.g-baixa { color:var(--green);  border-color:var(--green);  background:var(--green-soft); }
+
+.ch-meta {
+  display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 6px;
+  font-family:var(--f-ui); font-size:.78rem; color:var(--ink2);
+}
+.ch-meta span { display:flex; align-items:center; gap:5px; }
+
+/* ---- Corpo do capítulo (colapsável, aberto por padrão) ---- */
+details.ch-body { border:none; }
+details.ch-body summary {
+  cursor:pointer; list-style:none; font-family:var(--f-ui); font-size:.75rem;
+  font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2);
+  padding:6px 0 14px;
+}
+details.ch-body summary::-webkit-details-marker { display:none; }
+details.ch-body summary::before { content:"▸ "; color:var(--accent); }
+details.ch-body[open] summary::before { content:"▾ "; }
+details.ch-body summary:hover { color:var(--accent); }
+
+/* ============================================================
+   SEÇÕES — rótulos em versalete com filete
+   ============================================================ */
+section { margin-bottom:34px; }
+section h4 {
+  font-family:var(--f-ui); font-size:.76rem; font-weight:700; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--navy); margin-bottom:14px;
+  display:flex; align-items:center; gap:10px;
+}
+section h4::after { content:""; flex:1; border-bottom:1px solid var(--rule); }
+
+/* S1 — texto corrido com capitular */
+.conteudo-box { font-size:1.04rem; line-height:1.85; }
+.conteudo-box p { margin-bottom:14px; }
+.conteudo-box p:last-child { margin-bottom:0; }
+.conteudo-box > p:first-of-type::first-letter {
+  font-family:var(--f-display); font-weight:600; font-size:3.4em; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent);
+}
+.conteudo-box ul, .conteudo-box ol { margin:0 0 14px 22px; }
+.conteudo-box li { margin-bottom:6px; }
+
+/* S2 — dispositivos legais / fundamentos técnicos */
+.legal {
+  background:var(--surface); border-left:3px solid var(--accent);
+  padding:18px 22px; margin-bottom:14px; box-shadow:var(--shadow); border-radius:0 var(--radius) var(--radius) 0;
+  font-size:.98rem;
+}
+.legal-title {
+  font-family:var(--f-ui); font-size:.8rem; font-weight:700; letter-spacing:.06em;
+  color:var(--accent); margin-bottom:10px; text-transform:uppercase;
+}
+.legal em { font-style:italic; color:var(--ink); }
+.legal mark, .conteudo-box mark, .explicacao mark {
+  background:var(--gold-bg); color:var(--accent); font-weight:700;
+  padding:1px 5px; border-radius:3px; box-shadow:var(--gold-glow);
+}
+.legal .explicacao {
+  margin-top:14px; padding-top:12px; border-top:1px dashed var(--rule-strong);
+  font-size:.94rem; color:var(--ink2); font-style:normal;
+}
+.legal .explicacao::before {
+  content:"Em outras palavras"; display:block; font-family:var(--f-ui); font-size:.68rem;
+  font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--navy); margin-bottom:6px;
+}
+
+/* S3 — tabelas comparativas */
+.compilado-box { overflow-x:auto; }
+table.comp, table.confuse-comp, table.mapa {
+  width:100%; border-collapse:collapse; margin:8px 0 14px;
+  font-family:var(--f-ui); font-size:.87rem; line-height:1.55;
+  background:var(--surface); box-shadow:var(--shadow); border-radius:var(--radius); overflow:hidden;
+}
+table.comp th, table.confuse-comp th, table.mapa th {
+  font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  text-align:left; padding:11px 14px; border-bottom:2px solid;
+}
+table.comp td, table.confuse-comp td, table.mapa td { padding:10px 14px; border-bottom:1px solid var(--rule); vertical-align:top; }
+table.comp tr:last-child td, table.confuse-comp tr:last-child td, table.mapa tr:last-child td { border-bottom:none; }
+table.comp th { color:var(--navy); border-color:var(--navy); background:var(--navy-soft); }
+table.comp tr:nth-child(even) td { background:var(--navy-soft); }
+table.confuse-comp th { color:var(--red); border-color:var(--red); background:var(--red-soft); }
+table.confuse-comp tr:nth-child(even) td { background:var(--red-soft); }
+table.mapa th { color:var(--accent); border-color:var(--accent); background:var(--gold-bg); }
+
+/* S4 — pegadinhas da banca */
+.dicas-box { display:flex; flex-direction:column; gap:10px; }
+.dica-item {
+  background:var(--orange-soft); border-left:3px solid var(--orange);
+  padding:13px 18px; border-radius:0 var(--radius) var(--radius) 0; font-size:.97rem;
+}
+.dica-item strong { color:var(--orange); }
+
+/* S5 — pontos de confusão */
+.confuse-box { display:flex; flex-direction:column; gap:10px; }
+.confuse-item {
+  background:var(--red-soft); border-left:3px solid var(--red);
+  padding:13px 18px; border-radius:0 var(--radius) var(--radius) 0; font-size:.97rem;
+}
+.confuse-item .wrong-label { color:var(--red); font-weight:700; }
+.confuse-item .right-label { color:var(--green); font-weight:700; }
+
+/* S6 — resumo do capítulo */
+.resumo-box {
+  background:var(--navy-soft); border:1px solid var(--rule);
+  padding:20px 24px; border-radius:var(--radius);
+}
+.resumo-box ul { list-style:none; }
+.resumo-box li { padding:5px 0; font-size:.97rem; border-bottom:1px dotted var(--rule); }
+.resumo-box li:last-child { border-bottom:none; }
+
+.rev-check {
+  display:flex; justify-content:flex-end; align-items:center; gap:6px;
+  font-family:var(--f-ui); font-size:.75rem; color:var(--ink2); padding-top:10px;
+}
+.rev-check input { accent-color:var(--green); }
+
+/* ---- Complemento (conteúdo adicionado pelo autor) ---- */
+.complemento {
+  background:var(--blue-soft); border:1px dashed var(--blue);
+  padding:14px 18px; border-radius:var(--radius); margin:12px 0; font-size:.95rem;
+}
+.complemento::before {
+  content:"Complemento do autor"; display:block; font-family:var(--f-ui); font-size:.66rem;
+  font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin-bottom:6px;
+}
+
+/* ============================================================
+   BLOCOS ESPECIAIS — Diagnóstico e Arsenal
+   ============================================================ */
+.special-block, .arsenal-block {
+  background:var(--surface); border:1px solid var(--rule-strong);
+  border-top:4px solid var(--accent); border-radius:var(--radius);
+  padding:32px 34px; margin:52px 0; box-shadow:var(--shadow);
+}
+.arsenal-block { border-top-color:var(--navy); }
+.special-block h2, .arsenal-block h2 {
+  font-family:var(--f-display); font-weight:600; font-size:1.45rem; margin-bottom:18px; color:var(--ink);
+}
+.special-block h3, .arsenal-block h3 {
+  font-family:var(--f-ui); font-size:.76rem; font-weight:700; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--navy); margin:22px 0 12px;
+  display:flex; align-items:center; gap:10px;
+}
+.special-block h3::after, .arsenal-block h3::after { content:""; flex:1; border-bottom:1px solid var(--rule); }
+.arsenal-section { margin-bottom:8px; }
+
+.prio-box {
+  display:inline-block; font-family:var(--f-ui); font-size:.66rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; padding:3px 10px; border-radius:2px; border:1.5px solid;
+}
+.prio-max  { color:var(--red);    border-color:var(--red);    background:var(--red-soft); }
+.prio-high { color:var(--orange); border-color:var(--orange); background:var(--orange-soft); }
+.prio-med  { color:var(--green);  border-color:var(--green);  background:var(--green-soft); }
+
+.validation-box {
+  background:var(--surface); border:2px solid var(--accent); border-radius:var(--radius);
+  padding:28px; margin:40px 0; text-align:center; box-shadow:var(--shadow);
+}
+.validation-box h2 { font-family:var(--f-display); color:var(--accent); margin-bottom:12px; }
+
+/* ---- Navegação entre partes ---- */
+.part-nav {
+  display:flex; justify-content:center; gap:10px; margin:28px 0; padding:14px;
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  font-family:var(--f-ui); font-size:.85rem;
+}
+.part-nav a, .part-nav .current { padding:6px 16px; border-radius:3px; font-weight:600; text-decoration:none; }
+.part-nav a { color:var(--accent); border:1px solid var(--rule-strong); }
+.part-nav a:hover { border-color:var(--accent); background:var(--gold-bg); }
+.part-nav .current { background:var(--accent); color:var(--paper); }
+
+/* ---- Genéricos ---- */
+strong { color:inherit; font-weight:700; }
+.conteudo-box strong, .dica-item strong em, .legal strong { color:var(--accent); }
+a { color:var(--accent); }
+footer { text-align:center; padding:28px 0 0; margin-top:56px; border-top:3px double var(--rule-strong); font-family:var(--f-ui); font-size:.75rem; color:var(--ink2); }
+
+/* ---- Impressão ---- */
+@media print {
+  body { background:#fff; color:#1a1a1a; max-width:100%; padding:0; font-size:10.5pt; }
+  #prog, .toolbar, .rev-check, .part-nav { display:none !important; }
+  .chapter-card, .special-block, .arsenal-block, .legal, table { break-inside:avoid; box-shadow:none; }
+  details.ch-body { display:block; }
+  details.ch-body summary { display:none; }
+  details.ch-body > * { display:block; }
+  .ch-num { font-size:3rem; }
+  a { color:inherit; text-decoration:none; }
+}
+
+/* ---- Responsivo ---- */
+@media (max-width:640px) {
+  body { padding:28px 16px 40px; font-size:1rem; }
+  h1 { font-size:1.7rem; }
+  .ch-num { font-size:3.2rem; }
+  .ch-title { font-size:1.35rem; }
+  .badge { position:static; display:inline-block; margin-top:10px; transform:rotate(0); }
+  .special-block, .arsenal-block { padding:22px 18px; }
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header class="frontis">
+  <div class="frontis-eyebrow">Livro Didático de Erros</div>
+  <h1>TI para Concursos Fiscais — Livro Didático de Erros · Vol. 1</h1>
+  <p class="subtitle">Tecnologia da Informação · Ciência de Dados, Governança de Dados e IA, e Banco de Dados</p>
+  <div class="badges"><span class="badge-top">📖 7 Capítulos (Cap. 1-7)</span><span class="badge-top">📂 Tecnologia da Informação</span><span class="badge-top">6 seções/capítulo</span></div>
+</header>
+<div class="toolbar">
+  <button onclick="eA()">📂 Expandir tudo</button>
+  <button onclick="cA()">📁 Recolher tudo</button>
+  <button id="tb" onclick="tT()">🌙 Noturno</button>
+  <button onclick="window.print()">🖨️ Imprimir</button>
+  <input placeholder="🔍 Filtrar capítulos..." oninput="fQ(this.value)">
+  
+</div>
+
+<nav class="sumario"><h2>Sumário</h2><ol><li class="toc-extra"><a href="#diagnostico"><span class="toc-num">✦</span><span>Diagnóstico Inicial — Seus Pontos de Atenção</span><span class="toc-dots"></span></a></li><li><a href="#cap1"><span class="toc-num">1</span><span>Dados, Informação e o Ciclo de Vida da Informação</span><span class="toc-dots"></span><span class="toc-badge">🟠</span></a></li><li><a href="#cap2"><span class="toc-num">2</span><span>Data Science, BI e Big Data — O Mapa dos Conceitos</span><span class="toc-dots"></span><span class="toc-badge">🟠</span></a></li><li><a href="#cap3"><span class="toc-num">3</span><span>Governança de Dados — Conceito, Tipos e Estruturas de Decisão</span><span class="toc-dots"></span><span class="toc-badge">🔴</span></a></li><li><a href="#cap4"><span class="toc-num">4</span><span>Alfabetização de Dados (Data Literacy) e Competências Críticas</span><span class="toc-dots"></span><span class="toc-badge">🔴</span></a></li><li><a href="#cap5"><span class="toc-num">5</span><span>Governança de IA — Transparência, Explicabilidade e Prestação de Contas</span><span class="toc-dots"></span><span class="toc-badge">🔴</span></a></li><li><a href="#cap6"><span class="toc-num">6</span><span>Modelo Relacional — Chaves, Integridade Referencial e ON DELETE CASCADE</span><span class="toc-dots"></span><span class="toc-badge">🔴</span></a></li><li><a href="#cap7"><span class="toc-num">7</span><span>Modelagem ER — Entidades Fracas, Relacionamentos Identificados e Pé de Galinha</span><span class="toc-dots"></span><span class="toc-badge">🟠</span></a></li><li class="toc-extra"><a href="#arsenal"><span class="toc-num">✦</span><span>Arsenal Anti-Banca — Revisão Consolidada</span><span class="toc-dots"></span></a></li></ol></nav>
+
+<div class="special-block" id="diagnostico">
+<h2>🩺 Diagnóstico Inicial — Seus Pontos de Atenção</h2>
+<h3>Mapa de Temas e Fragilidades</h3>
+
+<table class="mapa"><thead><tr><th>Tema</th><th>Erros</th><th>Gravidade</th><th>Capítulo</th></tr></thead><tbody>
+<tr><td>Ciclo de vida da informação (Sêmola)</td><td>1</td><td><span class="prio-box prio-med">Média</span></td><td>Cap. 1</td></tr>
+<tr><td>Data Science × BI × Big Data</td><td>1</td><td><span class="prio-box prio-med">Média</span></td><td>Cap. 2</td></tr>
+<tr><td>Governança de dados — tipos</td><td>1</td><td><span class="prio-box prio-max">Alta</span></td><td>Cap. 3</td></tr>
+<tr><td>Data literacy — competências</td><td>1</td><td><span class="prio-box prio-max">Alta</span></td><td>Cap. 4</td></tr>
+<tr><td>Governança de IA</td><td>1</td><td><span class="prio-box prio-max">Alta</span></td><td>Cap. 5</td></tr>
+<tr><td>Integridade referencial / ON DELETE CASCADE</td><td>2</td><td><span class="prio-box prio-max">Alta</span></td><td>Cap. 6</td></tr>
+<tr><td>Entidade fraca / relacionamento identificado</td><td>1</td><td><span class="prio-box prio-med">Média</span></td><td>Cap. 7</td></tr>
+</tbody></table>
+
+<h3>🎯 Assuntos Prioritários</h3>
+
+<p>Os assuntos que mais demandam sua atenção:</p>
+<p><strong>1º — Modelo Relacional (integridade referencial)</strong>: único tema com 2 erros. A base (FK → integridade referencial) falhou junto com o detalhe avançado (locking no cascade) — leia o <strong>Cap. 6</strong> com atenção redobrada.</p>
+<p><strong>2º — Governança de Dados</strong>: você errou justamente a pegadinha-mestra do tema (colegiada × centralizada × federada) — <strong>Cap. 3</strong>.</p>
+<p><strong>3º — Data Literacy e Governança de IA</strong>: temas recentes em que as bancas cobram distinção fina entre conceitos vizinhos — <strong>Caps. 4 e 5</strong>.</p>
+
+</div>
+
+<article class="chapter-card" id="cap1">
+  <header class="ch-header">
+    <span class="ch-num">1</span>
+    <span class="ch-title">Dados, Informação e o Ciclo de Vida da Informação</span>
+    <span class="badge g-media">🟠 Alguns erros</span>
+  </header>
+  <div class="ch-meta">
+    <span>📂 TI — Ciência de Dados e IA · Ciclo de Vida e Gestão da Informação</span>
+    <span>✏️ 1 erro(s) na origem deste capítulo</span>
+  </div>
+  <details class="ch-body" open>
+    <summary>Recolher capítulo</summary>
+    <section class="sec-s1"><h4>📖 O que você precisa saber</h4>
+      <div class="conteudo-box">
+<p><strong>Dado</strong> é o registro bruto, sem contexto (o número "42", uma data solta, um CNPJ isolado). <strong>Informação</strong> é o dado dotado de contexto e significado, capaz de reduzir incerteza ("a empresa X faturou R$ 42 milhões em 2025"). É sobre a informação — o ativo mais valioso das organizações — que se constroem os conceitos de segurança cobrados em prova. Toda informação é influenciada por três propriedades principais, o clássico trio <strong>CID</strong>: <strong>confidencialidade</strong> (só acessa quem está autorizado), <strong>integridade</strong> (a informação permanece exata e completa) e <strong>disponibilidade</strong> (está acessível quando necessária), complementadas pelos aspectos de <strong>autenticidade</strong> e <strong>legalidade</strong>.</p>
+<p>O ponto que derrubou você na prova é o <strong>ciclo de vida da informação</strong> segundo <strong>Marcos Sêmola</strong> — o autor de referência das bancas em questões de segurança. Para Sêmola, o ciclo é composto pelos <strong>momentos vividos pela informação que a colocam em risco</strong>, ou seja, os momentos em que ativos físicos, tecnológicos e humanos fazem uso da informação. São exatamente <strong>quatro</strong> momentos, nesta ordem: <strong>manuseio</strong> (a informação é criada e manipulada — folhear papéis, digitar dados recém-gerados, usar a senha para autenticação), <strong>armazenamento</strong> (banco de dados, papel arquivado, CD-ROM ou pen-drive na gaveta), <strong>transporte</strong> (e-mail, postagem em sistema, informação confidencial falada ao telefone) e <strong>descarte</strong> (lixeira da empresa, exclusão de arquivo eletrônico, CD defeituoso jogado fora).</p>
+<p>Repare no detalhe que a banca explorou: a <strong>criação</strong> da informação NÃO é uma fase separada — ela acontece <em>dentro do manuseio</em> ("momento em que a informação é criada e manipulada"). A alternativa errada oferecia "criação, manuseio, confinamento e descarte", trocando fases reais por termos que não existem no modelo ("confinamento") e promovendo a criação a fase autônoma. Se o enunciado fala em técnico de <em>segurança</em> e ciclo de vida da <em>informação</em>, o modelo é o de Sêmola: 4 momentos.</p>
+<p>🧠 <strong>Mnemônico "MATD — Meu Arquivo Tem Destino"</strong>: <strong>M</strong>anuseio → <strong>A</strong>rmazenamento → <strong>T</strong>ransporte → <strong>D</strong>escarte. A informação nasce nas mãos (manuseio), repousa (armazenamento), viaja (transporte) e morre (descarte).</p>
+<div class="complemento">Não confunda com o <strong>ciclo de vida dos DADOS</strong> da gestão de dados (DAMA-DMBOK), que aparece em outras questões com fases como planejamento, criação/obtenção, armazenamento, uso, compartilhamento, arquivamento e descarte. O contexto do enunciado decide: <strong>segurança da informação → Sêmola (4 momentos)</strong>; <strong>gestão/governança de dados → DAMA (ciclo ampliado)</strong>. A governança desse ciclo é assunto do <a href="#cap3">Cap. 3</a>.</div>
+</div>
+    </section>
+    <section class="sec-s2"><h4>🛠️ Fundamentos Técnicos e Referências</h4><div class="legal"><div class="legal-title">📘 Sêmola, Gestão da Segurança da Informação (2ª ed., Elsevier, 2014, p. 9-11) — Ciclo de vida</div><p><em>"O ciclo de vida é composto e identificado pelos <mark>momentos vividos pela informação</mark> que a colocam <mark>em risco</mark>. Os momentos são vivenciados justamente quando os <mark>ativos físicos, tecnológicos e humanos</mark> fazem uso da informação, sustentando processos que, por sua vez, mantêm a operação da empresa."</em></p><div class="explicacao">O critério do modelo é o RISCO: cada momento (manuseio, armazenamento, transporte, descarte) é uma janela de exposição da informação. Por isso o ciclo pertence à disciplina de segurança — cada fase pede controles próprios.</div></div>
+<div class="legal"><div class="legal-title">📘 Sêmola — Os quatro momentos do ciclo</div><p><em>"<mark>Manuseio</mark>: momento em que a informação é <mark>criada e manipulada</mark> [...]. <mark>Armazenamento</mark>: momento em que a informação é armazenada [...]. <mark>Transporte</mark>: momento em que a informação é transportada [...]. <mark>Descarte</mark>: momento em que a informação é descartada."</em></p><div class="explicacao">Guarde a literalidade: a criação está DENTRO do manuseio. Qualquer alternativa que apresente "criação" como fase autônoma, ou invente fases como "confinamento", está fora do modelo de Sêmola.</div></div>
+</section>
+    <section class="sec-s3"><h4>📊 Tabela(s) Comparativa(s)</h4><div class="compilado-box">
+<table class="comp"><thead><tr><th>Momento</th><th>O que acontece</th><th>Exemplos clássicos de prova</th></tr></thead><tbody>
+<tr><td><strong>1. Manuseio</strong></td><td>Informação é criada e manipulada</td><td>Folhear maço de papéis; digitar dados em aplicação; usar senha para autenticação</td></tr>
+<tr><td><strong>2. Armazenamento</strong></td><td>Informação é guardada</td><td>Banco de dados; anotação arquivada; CD-ROM/pen-drive na gaveta</td></tr>
+<tr><td><strong>3. Transporte</strong></td><td>Informação é levada de um ponto a outro</td><td>E-mail; postagem em sistema; informação confidencial falada ao telefone</td></tr>
+<tr><td><strong>4. Descarte</strong></td><td>Informação é eliminada</td><td>Impresso na lixeira; exclusão de arquivo; CD defeituoso jogado fora</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s4"><h4>⚠️ Pegadinhas da Banca</h4><div class="dicas-box">
+<div class="dica-item">💡 <strong>Fase intrusa.</strong> A banca monta alternativas trocando UMA fase verdadeira por um termo inventado ou deslocado: "confinamento", "classificação", "compartilhamento", "criação" como fase autônoma. Decore o rol fechado: manuseio, armazenamento, transporte e descarte — nada entra, nada sai.</div>
+<div class="dica-item">💡 <strong>"Criação" é isca.</strong> Como a criação ocorre dentro do manuseio, a banca oferece "criação" no lugar de "manuseio" para parecer mais natural. Alternativa com "criação" no rol de Sêmola = errada.</div>
+<div class="dica-item">💡 <strong>Contexto decide o ciclo.</strong> Enunciado de segurança da informação (técnico de segurança, riscos, CID) → ciclo de Sêmola (4 momentos). Enunciado de gestão/governança de dados → ciclo de vida dos dados do DAMA-DMBOK (fases ampliadas, incluindo uso, compartilhamento e arquivamento).</div>
+<div class="dica-item">💡 <strong>Ordem também cai.</strong> Se a questão pedir sequência, a ordem lógica é manuseio → armazenamento → transporte → descarte (🧠 MATD). Alternativas com a mesma lista embaralhada testam só a ordem.</div>
+</div></section>
+    <section class="sec-s5"><h4>🔄 Pontos de Confusão</h4><div class="confuse-box">
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Ciclo de vida da informação = ciclo de vida dos dados."<br>→ <span class="right-label">✅ Correto:</span> São modelos de disciplinas diferentes: <strong>Sêmola/segurança</strong> = 4 momentos de risco; <strong>DAMA/gestão de dados</strong> = ciclo ampliado (criação/obtenção → armazenamento → uso → compartilhamento → arquivamento → descarte).</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Dado e informação são sinônimos."<br>→ <span class="right-label">✅ Correto:</span> Dado = registro bruto sem contexto; informação = dado com contexto e significado, capaz de apoiar decisão.</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "As fases do ciclo são as propriedades CID."<br>→ <span class="right-label">✅ Correto:</span> CID (confidencialidade, integridade, disponibilidade) são <strong>propriedades</strong> que devem ser protegidas <strong>em todas</strong> as fases; as fases são os 4 momentos de uso da informação.</div>
+<table class="confuse-comp"><thead><tr><th>Parece…</th><th>Mas é…</th></tr></thead><tbody>
+<tr><td>"Criação" como primeira fase do ciclo de Sêmola</td><td>Parte do manuseio ("criada e manipulada") — não é fase autônoma</td></tr>
+<tr><td>"Confinamento" como fase de guarda segura</td><td>Termo inexistente no modelo — a fase real é armazenamento</td></tr>
+<tr><td>Falar ao telefone = manuseio</td><td>Transporte — a informação está sendo transmitida a outro ponto</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s6"><h4>📌 Resumo do Capítulo</h4><div class="resumo-box"><ul>
+<li>📌 Dado = registro bruto; informação = dado com contexto e significado.</li>
+<li>📌 Propriedades da informação: <strong>CID</strong> (confidencialidade, integridade, disponibilidade) + autenticidade e legalidade.</li>
+<li>📌 Ciclo de vida da informação (Sêmola): <strong>manuseio → armazenamento → transporte → descarte</strong> — momentos que colocam a informação em risco.</li>
+<li>📌 A <strong>criação</strong> ocorre DENTRO do manuseio; "confinamento" não existe no modelo.</li>
+<li>📌 Contexto de segurança → Sêmola (4 momentos); contexto de gestão de dados → DAMA (ciclo ampliado).</li>
+<li>📌 🧠 <strong>MATD — Meu Arquivo Tem Destino</strong>: Manuseio, Armazenamento, Transporte, Descarte.</li>
+</ul></div></section>
+  </details>
+  <div class="rev-check"><label><input type="checkbox" class="rev-cb"> Capítulo revisado</label></div>
+</article>
+
+<article class="chapter-card" id="cap2">
+  <header class="ch-header">
+    <span class="ch-num">2</span>
+    <span class="ch-title">Data Science, BI e Big Data — O Mapa dos Conceitos</span>
+    <span class="badge g-media">🟠 Alguns erros</span>
+  </header>
+  <div class="ch-meta">
+    <span>📂 TI — Ciência de Dados e IA · Objetivos e Etapas da Ciência de Dados</span>
+    <span>✏️ 1 erro(s) na origem deste capítulo</span>
+  </div>
+  <details class="ch-body" open>
+    <summary>Recolher capítulo</summary>
+    <section class="sec-s1"><h4>📖 O que você precisa saber</h4>
+      <div class="conteudo-box">
+<p>Este é o tema em que a banca joga cinco rótulos parecidos no mesmo enunciado — <strong>Data Science</strong>, <strong>Business Intelligence</strong>, <strong>Big Data</strong>, <strong>Governança de Dados</strong> e <strong>Qualidade de Dados</strong> — e espera que você escolha pelo <em>sinal específico</em> do texto. <strong>Data Science (Ciência de Dados)</strong> é a área <strong>interdisciplinar</strong> voltada ao estudo e à análise de dados, <strong>estruturados ou não</strong>, visando à <strong>extração de conhecimento ou insights</strong> para a tomada de decisão. Ela alia Big Data e <strong>Machine Learning</strong>, além de estatística, economia, engenharia e subcampos da computação. A tríade que identifica Data Science no enunciado: (1) grande volume de dados estruturados e não estruturados; (2) técnicas de aprendizado de máquina; (3) objetivo de extrair insights para o negócio. Apareceram os três? É Data Science — como na questão que você errou.</p>
+<p><strong>Business Intelligence (BI)</strong> compreende as <strong>estratégias e tecnologias</strong> usadas pelas empresas para análise de dados de negócio, fornecendo visões <strong>históricas, atuais e preditivas</strong> das operações. A diferença decisiva em relação à Data Science está na <strong>forma de utilização dos dados</strong>: no BI, as previsões usam <strong>inferências simples</strong> a partir de dados históricos e atuais — <em>extrapola-se</em> o passado e o presente para inferir o futuro. Na Data Science, buscam-se <strong>novas descobertas</strong> com métodos matemáticos e estatísticos sofisticados, tentando encontrar novos paradigmas e novas formas de enxergar o negócio. Uma imagem que resolve prova: 🧠 <strong>"BI olha pelo retrovisor; Data Science abre estradas novas"</strong> — BI relata e extrapola o que já aconteceu; DS descobre o que ninguém tinha visto.</p>
+<p><strong>Big Data</strong>, por sua vez, é o campo que trata de maneiras de <strong>lidar com conjuntos de dados grandes ou complexos demais</strong> para o software tradicional de processamento. O foco é a <strong>manipulação do volume</strong>, não a extração de insights (essa é a Data Science, que USA Big Data como matéria-prima). Big Data foi originalmente associado a <strong>3 Vs</strong> — <strong>volume, variedade e velocidade</strong> — aos quais se somaram depois <strong>veracidade</strong> e <strong>valor</strong>, formando os <strong>5 Vs</strong>. Fechando o mapa: <strong>Governança de Dados</strong> é sistema de <strong>tomada de decisão e responsabilidades</strong> sobre os dados (quem decide o quê — detalhada no <a href="#cap3">Cap. 3</a>), e <strong>Qualidade de Dados</strong> cuida da <strong>adequação dos dados ao uso</strong> (exatidão, completude, consistência). Nenhuma das duas "extrai conhecimento" — quando o enunciado pede insights, elas são distratores.</p>
+<p>🧠 <strong>Mnemônico dos 5 Vs</strong>: <strong>"3 Vs originais VVV (Volume, Velocidade, Variedade) + 2 agregados VV (Veracidade e Valor)"</strong>. E o gatilho de escolha: <strong>ML + insights + volume misto = Data Science</strong>.</p>
+</div>
+    </section>
+    <section class="sec-s2"><h4>🛠️ Fundamentos Técnicos e Referências</h4><div class="legal"><div class="legal-title">📘 Definição de Data Science (referência consagrada)</div><p><em>"Data Science é uma área <mark>interdisciplinar</mark> voltada para o estudo e a análise de dados, <mark>estruturados ou não</mark>, que visa a <mark>extração de conhecimento ou insights</mark> para possíveis tomadas de decisão, de maneira similar à mineração de dados. Data Science alia <mark>Big Data</mark> e <mark>Machine Learning</mark>, além de técnicas de outras áreas interdisciplinares como estatística, economia, engenharia e outros subcampos da computação."</em></p><div class="explicacao">Três marcas para reconhecer em prova: interdisciplinar, dados estruturados OU não, e insights para decisão. Se a alternativa restringir a "dados estruturados" ou trocar o objetivo por "armazenar/gerenciar", está errada.</div></div>
+<div class="legal"><div class="legal-title">📗 Big Data — dos 3 Vs aos 5 Vs</div><p><em>"O Big Data é um campo que trata de maneiras de <mark>analisar e extrair sistematicamente informações</mark> de conjuntos de dados <mark>muito grandes ou complexos</mark> para serem tratados pelo <mark>software tradicional</mark> de processamento de dados. Foi originalmente associado a três conceitos principais: <mark>volume, variedade e velocidade</mark>, sendo que mais dois conceitos foram atribuídos posteriormente: <mark>veracidade</mark> e <mark>valor</mark>."</em></p><div class="explicacao">A essência do Big Data é a ESCALA que quebra as ferramentas tradicionais. Os 3 Vs são o núcleo histórico; veracidade (confiabilidade dos dados) e valor (utilidade para o negócio) vieram depois. Algumas literaturas listam ainda mais Vs — mas, em prova, o par 3+2 é o padrão.</div></div>
+</section>
+    <section class="sec-s3"><h4>📊 Tabela(s) Comparativa(s)</h4><div class="compilado-box">
+<table class="comp"><thead><tr><th>Conceito</th><th>Essência</th><th>Palavra-gatilho no enunciado</th></tr></thead><tbody>
+<tr><td><strong>Data Science</strong></td><td>Extrair insights/conhecimento com ML e estatística, de dados estruturados ou não</td><td>"insights", "aprendizagem de máquina", "descobertas para o negócio"</td></tr>
+<tr><td><strong>Business Intelligence</strong></td><td>Estratégias/tecnologias de análise com visões históricas, atuais e preditivas por inferência simples</td><td>"relatórios", "dashboards", "histórico", "extrapolar tendências"</td></tr>
+<tr><td><strong>Big Data</strong></td><td>Lidar com dados grandes/complexos demais para software tradicional (5 Vs)</td><td>"volume massivo", "variedade", "velocidade", "ferramentas tradicionais não suportam"</td></tr>
+<tr><td><strong>Governança de Dados</strong></td><td>Sistema de decisão e responsabilidades sobre dados (políticas, normas)</td><td>"quem decide", "políticas", "papéis e responsabilidades"</td></tr>
+<tr><td><strong>Qualidade de Dados</strong></td><td>Adequação dos dados ao uso (exatidão, completude, consistência)</td><td>"dados corretos", "consistência", "conformidade dos dados"</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s4"><h4>⚠️ Pegadinhas da Banca</h4><div class="dicas-box">
+<div class="dica-item">💡 <strong>ML no enunciado mata a alternativa "BI".</strong> Foi o seu erro: o enunciado citava "técnicas de aprendizagem de máquina" + "insights" + "dados estruturados e não estruturados" — a tríade completa de Data Science. BI não é definido por ML; é definido por análise histórica/atual com inferência simples.</div>
+<div class="dica-item">💡 <strong>"Big Data extrai insights" — não.</strong> Big Data é a capacidade de LIDAR com o volume; quem extrai conhecimento é a Data Science (usando o Big Data). Alternativa que atribui ao Big Data o objetivo de "encontrar insights para o negócio" desloca a finalidade.</div>
+<div class="dica-item">💡 <strong>Preditivo não é exclusividade de DS.</strong> O BI também fornece "visões preditivas" — mas por extrapolação simples de histórico. Não elimine BI só porque a alternativa fala em previsão; elimine quando faltar ML/descoberta ou quando houver inferência sofisticada.</div>
+<div class="dica-item">💡 <strong>Governança e Qualidade como recheio.</strong> Nesse tipo de questão, elas quase nunca são gabarito quando o enunciado fala em "extrair conhecimento". Governança = decidir sobre dados; Qualidade = dados adequados ao uso. Nada de insights.</div>
+</div></section>
+    <section class="sec-s5"><h4>🔄 Pontos de Confusão</h4><div class="confuse-box">
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Data Science e BI são a mesma análise de dados."<br>→ <span class="right-label">✅ Correto:</span> BI = inferências <strong>simples</strong> extrapolando histórico; DS = <strong>novas descobertas</strong> com métodos matemáticos/estatísticos e ML. O cientista de dados ainda precisa conhecer o negócio para gerar inferências relevantes.</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Big Data = Data Science."<br>→ <span class="right-label">✅ Correto:</span> Big Data é o campo do VOLUME (dados grandes demais para ferramentas tradicionais); Data Science é o campo do SIGNIFICADO (insights). DS usa Big Data como insumo.</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Os 5 Vs incluem 'visualização' ou 'volatilidade'."<br>→ <span class="right-label">✅ Correto:</span> Para a prova: Volume, Variedade, Velocidade (originais) + Veracidade e Valor (agregados).</div>
+<table class="confuse-comp"><thead><tr><th>Parece…</th><th>Mas é…</th></tr></thead><tbody>
+<tr><td>"Visões preditivas das operações" = Data Science</td><td>Também é BI (predição por extrapolação simples) — verifique se há ML/descoberta</td></tr>
+<tr><td>"Organizar grande volume para encontrar insights com ML" = Big Data</td><td>Data Science — o volume é meio, o insight é fim</td></tr>
+<tr><td>"Responsabilidades e políticas sobre dados" = Qualidade</td><td>Governança de Dados (decisão/responsabilidade), não qualidade</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s6"><h4>📌 Resumo do Capítulo</h4><div class="resumo-box"><ul>
+<li>📌 <strong>Data Science</strong>: interdisciplinar, dados estruturados ou não, ML + estatística, objetivo = <strong>insights para decisão</strong>.</li>
+<li>📌 <strong>BI</strong>: estratégias/tecnologias de análise; visões históricas, atuais e preditivas por <strong>inferência simples</strong> (extrapolação).</li>
+<li>📌 <strong>Big Data</strong>: dados grandes/complexos demais para software tradicional; <strong>5 Vs</strong> = Volume, Variedade, Velocidade + Veracidade e Valor.</li>
+<li>📌 Governança = decisão/responsabilidade sobre dados; Qualidade = adequação ao uso — nenhuma extrai insights.</li>
+<li>📌 Tríade-gatilho de Data Science: volume misto + ML + insights. Apareceu? Marque DS sem medo.</li>
+<li>📌 🧠 "BI olha pelo retrovisor; Data Science abre estradas novas."</li>
+</ul></div></section>
+  </details>
+  <div class="rev-check"><label><input type="checkbox" class="rev-cb"> Capítulo revisado</label></div>
+</article>
+
+<article class="chapter-card" id="cap3">
+  <header class="ch-header">
+    <span class="ch-num">3</span>
+    <span class="ch-title">Governança de Dados — Conceito, Tipos e Estruturas de Decisão</span>
+    <span class="badge g-alta">🔴 Muitos erros</span>
+  </header>
+  <div class="ch-meta">
+    <span>📂 TI — Ciência de Dados e IA · Governança de Dados (DAMA-DMBOK)</span>
+    <span>✏️ 1 erro(s) na origem deste capítulo</span>
+  </div>
+  <details class="ch-body" open>
+    <summary>Recolher capítulo</summary>
+    <section class="sec-s1"><h4>📖 O que você precisa saber</h4>
+      <div class="conteudo-box">
+<p><strong>Governança de dados</strong> é o exercício de <strong>autoridade e controle</strong> sobre os ativos de dados de uma organização: quem decide, como se decide e quem responde pelas decisões relacionadas aos dados. Atenção à distinção que derruba candidatos: governança <em>não executa</em> nada — ela <strong>define políticas, padrões, papéis e prioridades</strong> e fiscaliza o cumprimento. Quem executa (armazena, integra, protege, corrige) é a <strong>gestão de dados</strong>. Pense na governança como o legislativo/judiciário dos dados, e na gestão como o executivo. Como vimos no <a href="#cap2">Cap. 2</a>, é exatamente por isso que "Governança de Dados" estava errada naquela questão sobre extração de insights: governança decide <em>sobre</em> os dados, não extrai conhecimento <em>dos</em> dados.</p>
+<p>O ponto central cobrado pelas bancas fiscais é a <strong>estrutura de decisão</strong> — ou seja, o <em>tipo</em> de governança adotado. Os editais de concursos fiscais costumam listar três tipos: <strong>centralizada</strong>, <strong>compartilhada</strong> e <strong>colegiada</strong>. Na <strong>centralizada</strong>, uma única unidade concentra todas as decisões sobre dados e impõe políticas uniformes ao restante da organização. Na <strong>compartilhada</strong>, as responsabilidades são divididas entre perfis diferentes — tipicamente a TI cuida da infraestrutura e as áreas de negócio definem as regras sobre o conteúdo dos dados. Na <strong>colegiada</strong>, as decisões são tomadas por um <strong>comitê com representantes de múltiplas áreas</strong>, que deliberam coletivamente (por consenso ou votação) sobre políticas, padrões e prioridades — podendo cada área manter autonomia operacional dentro das diretrizes aprovadas pelo grupo.</p>
+<p>A literatura registra ainda outros dois modelos que a banca pode usar como distrator: a governança <strong>descentralizada</strong>, em que cada área decide de forma totalmente independente, sem instância comum (é a ausência de padronização — geralmente o "cenário-problema" do enunciado); e a <strong>federada</strong>, em que um time central pequeno define padrões corporativos e resolve problemas recorrentes, enquanto as unidades de negócio operam com autonomia local. Repare que a federada se parece com a colegiada justamente no arranjo "padrões centrais + autonomia local" — a diferença está em <em>quem</em> decide o padrão central: na federada é um <strong>time central</strong>; na colegiada é um <strong>colegiado de representantes das próprias áreas</strong>.</p>
+<p>🧠 <strong>Mnemônicos para nunca mais confundir:</strong> <strong>COLEGIADA = COLEGAS reunidos</strong> (comitê de várias áreas deliberando juntos); <strong>CENTRALIZADA = 1 cérebro</strong> (uma única unidade manda); <strong>FEDERADA = FEDERAÇÃO brasileira</strong> (a "União" central edita normas gerais, os "estados" têm autonomia local); <strong>COMPARTILHADA = CADA um com sua PARTE</strong> (TI × negócio dividem responsabilidades).</p>
+</div>
+    </section>
+    <section class="sec-s2"><h4>🛠️ Fundamentos Técnicos e Referências</h4><div class="legal"><div class="legal-title">📘 DAMA-DMBOK 2 — Definição de Governança de Dados</div><p><em>"Governança de Dados é definida como o exercício de <mark>autoridade</mark> e <mark>controle</mark> (<mark>planejamento</mark>, <mark>monitoramento</mark> e <mark>execução de políticas</mark>) sobre a gestão de ativos de dados."</em></p><div class="explicacao">A governança está um nível ACIMA da gestão: ela dirige e fiscaliza ("governa") as atividades de gestão de dados. Guarde o trio <strong>autoridade + controle + ativos de dados</strong> — são as palavras que a banca reproduz quase literalmente.</div></div>
+<div class="legal"><div class="legal-title">📗 Data Governance Institute (DGI) — Definição alternativa cobrada em prova</div><p><em>"Governança de Dados é um <mark>sistema de tomada de decisão</mark> e <mark>responsabilidades</mark> para os processos relacionados aos dados, executado de acordo com <mark>políticas</mark>, <mark>normas</mark> e <mark>restrições</mark>."</em></p><div class="explicacao">Essa é uma definição recorrente em comentários oficiais de questões. Note que os dois conceitos-âncora se repetem: <strong>decisão</strong> (quem decide) e <strong>responsabilidade</strong> (quem responde). Se a alternativa fala em "extrair insights", "analisar dados" ou "armazenar" — não é governança.</div></div>
+</section>
+    <section class="sec-s3"><h4>📊 Tabela(s) Comparativa(s)</h4><div class="compilado-box">
+<table class="comp"><thead><tr><th>Tipo</th><th>Quem decide</th><th>Marca registrada no enunciado</th></tr></thead><tbody>
+<tr><td><strong>Centralizada</strong></td><td>Uma única unidade central</td><td>"Políticas uniformes impostas a todas as áreas por um órgão único"</td></tr>
+<tr><td><strong>Descentralizada</strong></td><td>Cada área, de forma independente</td><td>"Autonomia total, sem instância comum" (geralmente o cenário-problema)</td></tr>
+<tr><td><strong>Compartilhada</strong></td><td>TI + negócio, responsabilidades divididas</td><td>"TI implementa a infraestrutura; áreas de negócio definem as regras"</td></tr>
+<tr><td><strong>Colegiada</strong></td><td>Comitê com representantes de várias áreas</td><td>"Representantes deliberam/votam políticas e padrões coletivamente"</td></tr>
+<tr><td><strong>Federada</strong></td><td>Time central pequeno + autonomia local</td><td>"Equipe central para problemas recorrentes; unidades operam à sua maneira"</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s4"><h4>⚠️ Pegadinhas da Banca</h4><div class="dicas-box">
+<div class="dica-item">💡 <strong>"Padrões centrais + autonomia local" NÃO é automaticamente federada.</strong> Foi exatamente essa a armadilha da questão que você errou: o enunciado descrevia padrões corporativos mínimos com autonomia operacional das áreas — cara de federada —, mas o protagonista era um <strong>comitê de representantes das três áreas deliberando por votação</strong>. Comitê multiárea deliberando = <strong>colegiada</strong>.</div>
+<div class="dica-item">💡 <strong>A banca julga pelo edital.</strong> Quando o edital lista "governança de dados: tipos (centralizada, compartilhada e colegiada)", a alternativa "federada" tende a ser considerada errada mesmo sendo conceitualmente defensável — a banca se apoia no rol do edital. Entre uma resposta "bonita" fora do rol e uma resposta correta dentro do rol, fique com o rol.</div>
+<div class="dica-item">💡 <strong>"Comitê central" ≠ governança centralizada.</strong> A banca conta com essa associação automática ("comitê único → centralizada"). Centralizada é quando <strong>UMA unidade</strong> decide sozinha. Se o comitê é formado por <strong>representantes de múltiplas áreas</strong>, a decisão é coletiva — colegiada.</div>
+<div class="dica-item">💡 <strong>Governança que "executa" está errada.</strong> Alternativa dizendo que a governança "armazena", "integra", "processa" ou "extrai conhecimento" dos dados troca governança (decidir/controlar) por gestão (executar). Corte sem dó.</div>
+</div></section>
+    <section class="sec-s5"><h4>🔄 Pontos de Confusão</h4><div class="confuse-box">
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Colegiada e federada são a mesma coisa, pois ambas combinam padrão central com autonomia local."<br>→ <span class="right-label">✅ Correto:</span> O critério é QUEM define o padrão central: <strong>colegiado de representantes das áreas</strong> (colegiada) × <strong>time central próprio</strong> (federada).</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Governança de dados = gestão de dados."<br>→ <span class="right-label">✅ Correto:</span> Governança <strong>decide e controla</strong> (políticas, padrões, papéis); gestão <strong>executa</strong> (armazena, integra, protege, corrige). A governança governa a gestão.</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Se todas as áreas participam, é descentralizada."<br>→ <span class="right-label">✅ Correto:</span> Descentralizada = cada área decide <strong>sozinha, sem instância comum</strong>. Se as áreas participam <strong>juntas de um comitê</strong>, é colegiada.</div>
+<table class="confuse-comp"><thead><tr><th>Parece…</th><th>Mas é…</th></tr></thead><tbody>
+<tr><td>Comitê único central definindo políticas para todos</td><td>Colegiada (se composto por representantes de várias áreas), não centralizada</td></tr>
+<tr><td>Padrões mínimos corporativos + autonomia operacional local</td><td>Colegiada OU federada — decida por quem delibera (colegiado × time central)</td></tr>
+<tr><td>"Sistema de tomada de decisão e responsabilidades sobre dados"</td><td>Definição de governança (DGI), não de gestão nem de qualidade de dados</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s6"><h4>📌 Resumo do Capítulo</h4><div class="resumo-box"><ul>
+<li>📌 Governança de dados = <strong>autoridade e controle</strong> sobre ativos de dados (DAMA-DMBOK): decide e fiscaliza; quem executa é a gestão.</li>
+<li>📌 Rol típico de edital: <strong>centralizada, compartilhada e colegiada</strong> — federada e descentralizada aparecem como distratores.</li>
+<li>📌 <strong>Colegiada</strong>: comitê com representantes de múltiplas áreas deliberando coletivamente (consenso/votação).</li>
+<li>📌 <strong>Centralizada</strong>: UMA unidade decide tudo; <strong>descentralizada</strong>: cada área decide sozinha; <strong>compartilhada</strong>: TI × negócio dividem papéis; <strong>federada</strong>: time central + autonomia local.</li>
+<li>📌 Pegadinha-mestra: "padrões centrais + autonomia local" com comitê multiárea votando = <strong>colegiada</strong>, não federada nem centralizada.</li>
+<li>📌 🧠 COLEGIADA = COLEGAS reunidos · CENTRALIZADA = 1 cérebro · FEDERADA = Federação (União × estados) · COMPARTILHADA = cada um com sua parte.</li>
+</ul></div></section>
+  </details>
+  <div class="rev-check"><label><input type="checkbox" class="rev-cb"> Capítulo revisado</label></div>
+</article>
+
+<article class="chapter-card" id="cap4">
+  <header class="ch-header">
+    <span class="ch-num">4</span>
+    <span class="ch-title">Alfabetização de Dados (Data Literacy) e Competências Críticas</span>
+    <span class="badge g-alta">🔴 Muitos erros</span>
+  </header>
+  <div class="ch-meta">
+    <span>📂 TI — Ciência de Dados e IA · Governança e Qualidade de Dados (conceitos relacionados)</span>
+    <span>✏️ 1 erro(s) na origem deste capítulo</span>
+  </div>
+  <details class="ch-body" open>
+    <summary>Recolher capítulo</summary>
+    <section class="sec-s1"><h4>📖 O que você precisa saber</h4>
+      <div class="conteudo-box">
+<p><strong>Alfabetização de dados (data literacy)</strong> é a capacidade de <strong>ler, trabalhar, analisar e comunicar dados</strong> de forma eficaz: entender o que os dados significam, como são criados e como usá-los para fazer as perguntas certas, interpretar corretamente e tomar <strong>decisões informadas e baseadas em evidências</strong>. É um guarda-chuva de competências — e a banca gosta de cobrar exatamente a competência <em>específica</em> que o enunciado descreve, cercando-a de rótulos vizinhos como distratores.</p>
+<p>A competência que você errou na prova: quando o enunciado pede a habilidade de <strong>avaliar de forma criteriosa</strong> a <strong>fidedignidade das fontes</strong>, a <strong>integridade metodológica</strong> e a <strong>neutralidade dos dados</strong>, para identificar <strong>distorções ou interpretações equivocadas antes da decisão</strong> — isso é <strong>leitura e questionamento crítico</strong>. O raciocínio: avaliar criteriosamente exige <em>questionar</em>; questionar criticamente a fonte, o método e o viés é o que permite detectar distorções antes que elas contaminem a decisão. A palavra "criteriosa" é o gatilho: remete a questionamentos críticos, não a cálculo, não a exploração, não a política de dados.</p>
+<p>Agora, os vizinhos que a banca usa como isca. <strong>Fluência em dados (data fluency)</strong> é a capacidade de interpretar, criar e comunicar informações em dados com a desenvoltura de quem domina um idioma — um conceito <strong>mais amplo</strong>, que <em>abrange</em> a alfabetização. A analogia do professor: criança alfabetizada × adulto fluente — ambos "falam", mas o fluente transmite ideias complexas sem esforço. Em prova, quando existir uma opção mais <strong>específica</strong> que casa com o enunciado, o conceito amplo perde. <strong>Raciocínio estatístico</strong> é aplicar conceitos estatísticos à decisão (números, probabilidade, inferência). <strong>Análise exploratória de dados (EDA)</strong> é usar técnicas — muitas vezes de visualização — para <strong>investigar conjuntos de dados e resumir suas características principais</strong>. E <strong>governança e ética de dados</strong> são políticas/normas de gerenciamento e princípios morais de uso (governança você já domina do <a href="#cap3">Cap. 3</a>).</p>
+<p>🧠 <strong>Mnemônico "CRITERIOSA = CRÍTICA"</strong>: enunciado pedindo avaliação <em>criteriosa</em> de fonte + método + viés → <strong>leitura e questionamento crítico</strong>. E a regra de ouro: 🧠 <strong>"Entre o gênero e a espécie, marque a espécie"</strong> — fluência (gênero) perde para a competência específica (espécie) descrita no enunciado.</p>
+</div>
+    </section>
+    <section class="sec-s2"><h4>🛠️ Fundamentos Técnicos e Referências</h4><div class="legal"><div class="legal-title">📘 Alfabetização de Dados (Data Literacy) — definição de referência</div><p><em>"A alfabetização de dados é a capacidade de <mark>ler</mark>, <mark>trabalhar</mark>, <mark>analisar</mark> e <mark>comunicar</mark> dados de forma eficaz. É entender o que os dados significam, como eles são criados e como usá-los para fazer as <mark>perguntas certas</mark>, interpretar os dados corretamente e tomar <mark>decisões informadas e baseadas em evidências</mark>."</em></p><div class="explicacao">Quatro verbos-âncora: ler, trabalhar, analisar, comunicar. A alfabetização inclui pensar criticamente sobre os dados E explicar suas nuances com clareza — por isso a "leitura e questionamento crítico" é uma de suas competências fundamentais.</div></div>
+<div class="legal"><div class="legal-title">📗 Fluência em Dados (Data Fluency) — conceito mais amplo</div><p><em>"Fluência em dados é a capacidade de <mark>interpretar, criar e comunicar</mark> informações em dados. É semelhante a ser <mark>fluente em um idioma</mark>, onde a pessoa não apenas entende as palavras, mas consegue usá-las para transmitir <mark>ideias complexas</mark>, participar de discussões e absorver informações <mark>sem esforço</mark>. Uma das áreas da fluência de dados é a <mark>alfabetização de dados</mark>."</em></p><div class="explicacao">Hierarquia que decide questão: FLUÊNCIA ⊃ ALFABETIZAÇÃO ⊃ competências específicas (como leitura e questionamento crítico). A banca oferece o conceito amplo como distrator do específico.</div></div>
+</section>
+    <section class="sec-s3"><h4>📊 Tabela(s) Comparativa(s)</h4><div class="compilado-box">
+<table class="comp"><thead><tr><th>Competência/Conceito</th><th>O que é</th><th>Gatilho no enunciado</th></tr></thead><tbody>
+<tr><td><strong>Leitura e questionamento crítico</strong></td><td>Avaliar criteriosamente fontes, método e neutralidade; detectar distorções antes da decisão</td><td>"criteriosa", "fidedignidade das fontes", "viés/neutralidade", "distorções"</td></tr>
+<tr><td><strong>Fluência em dados</strong></td><td>Domínio amplo, como um idioma; abrange a alfabetização</td><td>"desenvoltura", "sem esforço", "domínio pleno"</td></tr>
+<tr><td><strong>Raciocínio estatístico</strong></td><td>Aplicar conceitos estatísticos à tomada de decisão</td><td>"probabilidade", "inferência", "amostra", "significância"</td></tr>
+<tr><td><strong>Análise exploratória (EDA)</strong></td><td>Investigar e resumir características de conjuntos de dados, com visualização</td><td>"resumir características", "explorar dataset", "visualização"</td></tr>
+<tr><td><strong>Governança e ética de dados</strong></td><td>Políticas/normas de gerenciamento + princípios morais de uso</td><td>"políticas", "normas", "princípios morais"</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s4"><h4>⚠️ Pegadinhas da Banca</h4><div class="dicas-box">
+<div class="dica-item">💡 <strong>O amplo como isca do específico.</strong> O seu erro: marcar "fluência em dados" (conceito-gênero) quando o enunciado descrevia uma competência-espécie (avaliação criteriosa de fontes/método/viés = leitura e questionamento crítico). Se duas alternativas "cabem", a mais específica e aderente ao enunciado vence.</div>
+<div class="dica-item">💡 <strong>"Criteriosa" não é estatística.</strong> A avaliação criteriosa de fidedignidade e neutralidade é qualitativa (questionamento), não quantitativa. Não caia em "raciocínio estatístico" só porque o tema é dados.</div>
+<div class="dica-item">💡 <strong>EDA só quando houver exploração/resumo.</strong> "Análise e exploração de dados" pressupõe investigar e resumir características do dataset (frequentemente com visualização). Avaliar a CONFIABILIDADE da fonte não é explorar o dado — é questionar sua origem.</div>
+<div class="dica-item">💡 <strong>Governança/ética exige política ou moral.</strong> Sem menção a políticas, normas, papéis ou princípios morais, essas alternativas são recheio.</div>
+</div></section>
+    <section class="sec-s5"><h4>🔄 Pontos de Confusão</h4><div class="confuse-box">
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Data literacy = data fluency."<br>→ <span class="right-label">✅ Correto:</span> Fluência é o conceito MAIS AMPLO (idioma dominado); alfabetização é uma de suas áreas. Criança alfabetizada × adulto fluente.</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Questionar a qualidade da fonte = análise exploratória de dados."<br>→ <span class="right-label">✅ Correto:</span> EDA investiga e resume o CONTEÚDO do dataset; o questionamento crítico interroga a ORIGEM, o método e o viés — antes mesmo de explorar.</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Pensamento crítico sobre dados = ética de dados."<br>→ <span class="right-label">✅ Correto:</span> Ética define princípios MORAIS de uso; o questionamento crítico avalia CONFIABILIDADE e distorções para decidir bem.</div>
+<table class="confuse-comp"><thead><tr><th>Parece…</th><th>Mas é…</th></tr></thead><tbody>
+<tr><td>"Capacidade ampla de interpretar, criar e comunicar dados"</td><td>Fluência em dados (gênero) — não a competência específica pedida</td></tr>
+<tr><td>"Avaliar fidedignidade, método e neutralidade antes de decidir"</td><td>Leitura e questionamento crítico (espécie dentro da alfabetização)</td></tr>
+<tr><td>"Resumir as principais características de um conjunto de dados"</td><td>Análise exploratória de dados (EDA)</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s6"><h4>📌 Resumo do Capítulo</h4><div class="resumo-box"><ul>
+<li>📌 <strong>Data literacy</strong>: ler, trabalhar, analisar e comunicar dados para decisões baseadas em evidências.</li>
+<li>📌 <strong>Leitura e questionamento crítico</strong>: avaliar criteriosamente fidedignidade das fontes, integridade metodológica e neutralidade — detectar distorções ANTES da decisão.</li>
+<li>📌 <strong>Fluência ⊃ alfabetização ⊃ competências específicas</strong> — em prova, a espécie vence o gênero.</li>
+<li>📌 Raciocínio estatístico = decidir com estatística; EDA = investigar/resumir datasets; governança/ética = políticas e princípios morais.</li>
+<li>📌 Gatilho: "criteriosa" + fontes + viés = questionamento crítico (🧠 CRITERIOSA = CRÍTICA).</li>
+<li>📌 🧠 "Entre o gênero e a espécie, marque a espécie."</li>
+</ul></div></section>
+  </details>
+  <div class="rev-check"><label><input type="checkbox" class="rev-cb"> Capítulo revisado</label></div>
+</article>
+
+<article class="chapter-card" id="cap5">
+  <header class="ch-header">
+    <span class="ch-num">5</span>
+    <span class="ch-title">Governança de IA — Transparência, Explicabilidade e Prestação de Contas</span>
+    <span class="badge g-alta">🔴 Muitos erros</span>
+  </header>
+  <div class="ch-meta">
+    <span>📂 TI — Ciência de Dados e IA · Conceitos Gerais de Inteligência Artificial</span>
+    <span>✏️ 1 erro(s) na origem deste capítulo</span>
+  </div>
+  <details class="ch-body" open>
+    <summary>Recolher capítulo</summary>
+    <section class="sec-s1"><h4>📖 O que você precisa saber</h4>
+      <div class="conteudo-box">
+<p>Quando um órgão público usa IA para decisões que afetam pessoas — como <strong>ranquear contribuintes por risco de sonegação</strong> —, a governança de IA exige três princípios que as bancas cobram em conjunto: <strong>transparência</strong> (informações significativas sobre como o sistema funciona, acessíveis aos interessados), <strong>explicabilidade</strong> (explicações <em>compreensíveis</em> do porquê de cada decisão, adequadas ao público — auditor, gestor, contribuinte) e <strong>prestação de contas</strong> (<em>accountability</em>: rastreabilidade e responsabilização pelas decisões automatizadas). O detalhe que decide a questão: esses princípios são avaliados na perspectiva de <strong>quem é afetado</strong> pelo sistema, e a maioria dos afetados <strong>não é especialista</strong> em tecnologia.</p>
+<p>Como esses princípios viram <em>desenho de sistema</em>? A resposta padrão-ouro tem três componentes. Primeiro, <strong>documentação de modelo e dados</strong> — o <strong>model card</strong>: um documento que descreve o modelo, as <strong>variáveis de risco</strong> utilizadas, os dados de treinamento e as <strong>limitações</strong> conhecidas (transparência). Segundo, <strong>logs das decisões automatizadas</strong>: cada decisão fica registrada e auditável, permitindo reconstituir quem foi afetado, quando e por quê (prestação de contas). Terceiro, <strong>explicações compreensíveis</strong> por camadas de público: técnicas para auditores, resumos claros para os contribuintes afetados (explicabilidade). 🧠 <strong>Mnemônico "DOC-LOG-EXPLICA"</strong>: DOCumente o modelo (model card), registre LOGs das decisões, EXPLIQUE para humanos de verdade.</p>
+<p>Agora, os antipadrões que a banca veste de solução. <strong>Publicar o código-fonte</strong> no portal da transparência NÃO atende à transparência exigida: um leigo com acesso ao código não compreende como o ranqueador funciona — transparência é informação <em>significativa e compreensível</em>, não despejo técnico. <strong>Manter o modelo como caixa-preta</strong> "para proteger segredo industrial", acompanhado de mera nota institucional ("usamos IA"), nega transparência e explicabilidade de uma vez. <strong>Exigir apenas acurácia histórica comprovada</strong>, mantendo os critérios de decisão restritos à equipe de modelagem, confunde desempenho com governança — um modelo preciso e opaco continua opaco. E <strong>concentrar a explicabilidade na TI</strong>, respondendo com consultas SQL e logs técnicos, falha porque o auditor fiscal e o contribuinte não falam SQL: explicação que o destinatário não entende não é explicação.</p>
+<div class="complemento">O termo <strong>model card</strong> vem da literatura de ML responsável (Mitchell et al., <em>Model Cards for Model Reporting</em>, 2019): relatórios curtos que acompanham modelos treinados, documentando uso pretendido, métricas, dados de treino/avaliação e limitações. Os princípios de transparência, explicabilidade e accountability aparecem nas principais diretrizes internacionais de IA (como os Princípios de IA da OCDE, 2019) — vocabulário que as bancas incorporaram.</div>
+</div>
+    </section>
+    <section class="sec-s2"><h4>🛠️ Fundamentos Técnicos e Referências</h4><div class="legal"><div class="legal-title">📘 Princípios de IA da OCDE (2019) — Transparência e explicabilidade</div><p><em>"Os atores de IA devem fornecer <mark>informações significativas, apropriadas ao contexto</mark>, para promover a compreensão geral dos sistemas de IA, para que os afetados por um sistema de IA <mark>entendam o resultado</mark> e, quando necessário, possam <mark>contestar a decisão</mark> com base em informações claras sobre os fatores que a determinaram."</em></p><div class="explicacao">Duas consequências diretas para prova: (1) a informação deve ser adequada ao PÚBLICO (por isso código-fonte cru não basta); (2) o afetado precisa poder CONTESTAR — o que exige explicação da decisão individual (logs + resumos explicativos).</div></div>
+<div class="legal"><div class="legal-title">📗 Model Card (Mitchell et al., 2019) — Documentação de modelos</div><p><em>"Model cards são <mark>documentos curtos</mark> que acompanham modelos de aprendizado de máquina treinados, descrevendo o <mark>contexto de uso pretendido</mark>, as <mark>métricas de desempenho</mark>, os <mark>dados de treinamento e avaliação</mark> e as <mark>limitações</mark> conhecidas do modelo."</em></p><div class="explicacao">É o instrumento concreto da transparência em ML: padroniza O QUE documentar (modelo, dados, variáveis, limitações). Na questão que você errou, "documentar modelo e dados (model card, variáveis de risco, limitações)" era o primeiro pilar do gabarito.</div></div>
+</section>
+    <section class="sec-s3"><h4>📊 Tabela(s) Comparativa(s)</h4><div class="compilado-box">
+<table class="comp"><thead><tr><th>Princípio</th><th>O que exige</th><th>Implementação correta</th><th>Antipadrão típico</th></tr></thead><tbody>
+<tr><td><strong>Transparência</strong></td><td>Informação significativa sobre o sistema, adequada ao contexto</td><td>Model card: modelo, dados, variáveis de risco, limitações</td><td>Publicar código-fonte cru; nota institucional genérica</td></tr>
+<tr><td><strong>Explicabilidade</strong></td><td>Explicações compreensíveis ao público afetado</td><td>Explicações para auditores + resumos aos contribuintes</td><td>SQL e logs técnicos "explicando" para leigos</td></tr>
+<tr><td><strong>Prestação de contas</strong></td><td>Rastreabilidade e responsabilização das decisões</td><td>Logs das decisões automatizadas, trilha de auditoria</td><td>Caixa-preta por "segredo industrial"</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s4"><h4>⚠️ Pegadinhas da Banca</h4><div class="dicas-box">
+<div class="dica-item">💡 <strong>"Publicar o código = transparência" — a isca em que você caiu.</strong> Na questão que você errou, a alternativa do código-fonte no portal da transparência parece cívica, mas transparência exige informação COMPREENSÍVEL ao afetado. Leigo não lê código. Documentação (model card) + explicações por público é o caminho.</div>
+<div class="dica-item">💡 <strong>Acurácia não substitui governança.</strong> "Comprovar acurácia histórica e robustez" com critérios restritos à equipe de modelagem = desempenho sem transparência. Modelo bom e opaco continua reprovado nos princípios.</div>
+<div class="dica-item">💡 <strong>Segredo industrial não autoriza caixa-preta no setor público.</strong> Decisão automatizada que afeta contribuinte exige explicação e contestabilidade; nota dizendo "usamos IA" não é transparência.</div>
+<div class="dica-item">💡 <strong>Explicabilidade não é assunto exclusivo da TI.</strong> Alternativa que concentra as respostas na TI (SQL, logs técnicos), acionando a área de negócio só "em situações excepcionais", inverte a lógica: a explicação nasce para o público não técnico.</div>
+</div></section>
+    <section class="sec-s5"><h4>🔄 Pontos de Confusão</h4><div class="confuse-box">
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Transparência e explicabilidade são a mesma coisa."<br>→ <span class="right-label">✅ Correto:</span> Transparência = informação sobre COMO o sistema funciona (documentação); explicabilidade = explicação de POR QUE cada decisão foi tomada, compreensível ao afetado.</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Prestação de contas = publicar relatórios."<br>→ <span class="right-label">✅ Correto:</span> Accountability exige RASTREABILIDADE (logs das decisões automatizadas) e responsabilização — poder reconstituir e auditar cada decisão.</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Abrir o código atende a tudo."<br>→ <span class="right-label">✅ Correto:</span> Código aberto pode ajudar especialistas, mas não gera compreensão para auditores não programadores nem para contribuintes — falha em explicabilidade.</div>
+<table class="confuse-comp"><thead><tr><th>Parece…</th><th>Mas é…</th></tr></thead><tbody>
+<tr><td>Código-fonte publicado no portal da transparência</td><td>Transparência apenas formal — sem compreensibilidade, não atende ao princípio</td></tr>
+<tr><td>Alta acurácia comprovada do modelo</td><td>Métrica de desempenho — não substitui documentação, logs e explicações</td></tr>
+<tr><td>Nota institucional "este órgão utiliza IA"</td><td>Aviso genérico — não explica critérios nem permite contestação</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s6"><h4>📌 Resumo do Capítulo</h4><div class="resumo-box"><ul>
+<li>📌 Trio da governança de IA: <strong>transparência</strong> (informação significativa), <strong>explicabilidade</strong> (compreensível ao público) e <strong>prestação de contas</strong> (rastreabilidade/responsabilização).</li>
+<li>📌 Implementação padrão-ouro: <strong>model card</strong> (modelo, dados, variáveis, limitações) + <strong>logs das decisões</strong> + <strong>explicações por público</strong> (auditores e contribuintes).</li>
+<li>📌 Publicar código-fonte NÃO é transparência suficiente — informação precisa ser compreensível ao afetado.</li>
+<li>📌 Caixa-preta + nota institucional, acurácia sem abertura de critérios e explicação via SQL são antipadrões clássicos de alternativa errada.</li>
+<li>📌 O afetado deve poder CONTESTAR a decisão — exige explicação individual e trilha de auditoria.</li>
+<li>📌 🧠 <strong>DOC-LOG-EXPLICA</strong>: DOCumente (model card), registre LOGs, EXPLIQUE para humanos.</li>
+</ul></div></section>
+  </details>
+  <div class="rev-check"><label><input type="checkbox" class="rev-cb"> Capítulo revisado</label></div>
+</article>
+
+<article class="chapter-card" id="cap6">
+  <header class="ch-header">
+    <span class="ch-num">6</span>
+    <span class="ch-title">Modelo Relacional — Chaves, Integridade Referencial e ON DELETE CASCADE</span>
+    <span class="badge g-alta">🔴 Muitos erros</span>
+  </header>
+  <div class="ch-meta">
+    <span>📂 TI — Banco de Dados · Conceitos e Fundamentos de Modelo Relacional</span>
+    <span>✏️ 2 erro(s) na origem deste capítulo</span>
+  </div>
+  <details class="ch-body" open>
+    <summary>Recolher capítulo</summary>
+    <section class="sec-s1"><h4>📖 O que você precisa saber</h4>
+      <div class="conteudo-box">
+<p>No <strong>modelo relacional</strong>, os dados vivem em tabelas (relações) e os vínculos entre tabelas são mantidos por chaves. A <strong>chave primária (PK)</strong> identifica unicamente cada linha da tabela. A <strong>chave estrangeira (FK)</strong> é o atributo (ou conjunto de atributos) de uma tabela que <strong>referencia a chave primária de outra</strong>, criando o vínculo lógico entre elas. É a FK que materializa a <strong>integridade referencial</strong> — a regra fundamental que garante que os dados de uma tabela estejam corretamente associados aos dados correspondentes da outra: o banco não pode conter valor de FK que não exista na tabela referenciada.</p>
+<p>Na prática SQL, a cláusula <strong>FOREIGN KEY</strong> é o <strong>mecanismo padrão e nativo</strong> para impor essa integridade: ao inserir ou alterar um valor na coluna referenciadora, o SGBD verifica automaticamente se ele existe na tabela de origem; e impede a exclusão de um registro "pai" que ainda é referenciado — <em>a menos</em> que uma <strong>ação referencial</strong> diga o contrário. As ações referenciais definem o que acontece com os filhos quando o pai é excluído/alterado: <strong>ON DELETE CASCADE</strong> (exclui automaticamente todas as linhas filhas que referenciam o pai excluído), <strong>SET NULL</strong> (filhas ficam com FK nula), <strong>SET DEFAULT</strong> (FK recebe valor padrão) e <strong>RESTRICT/NO ACTION</strong> (bloqueia a exclusão do pai enquanto houver filhos). No cenário da prova: excluída uma empresa da tabela EMPRESA, todas as fiscalizações associadas na tabela FISCALIZACAO são automaticamente excluídas — efeito direto do ON DELETE CASCADE definido na FK.</p>
+<p>E por que as outras ferramentas não servem para garantir integridade referencial? <strong>Views</strong> são tabelas virtuais para facilitar visualização e segurança — não impõem regras de integridade. <strong>Índices</strong> aceleram consultas — desempenho, não correção. <strong>Triggers</strong> e <strong>stored procedures</strong> são mecanismos genéricos de código: <em>podem</em> validar regras (geralmente semânticas), mas não são a restrição de integridade em si — a forma nativa, padronizada e mais performática é a FK. 🧠 <strong>Mnemônico "cada um no seu quadrado"</strong>: <strong>View Vê · Índice Acelera · Trigger Reage · Procedure Executa · FK Fiscaliza o vínculo</strong>.</p>
+<div class="complemento">Uma das questões deste tema veio sem comentário do professor no material; complemento essencial sobre a alternativa que você marcou: durante um <strong>cascading delete</strong>, o SGBD precisa aplicar bloqueios (locks) <strong>também nas linhas afetadas da tabela FILHA</strong> — afinal, elas serão excluídas dentro da mesma transação. A afirmação de que "os bloqueios são aplicados apenas às linhas da tabela EMPRESA, sem afetar a concorrência" é falsa: a exclusão em cascata amplia o escopo de bloqueio (pai + filhas + índices envolvidos) e PODE, sim, impactar a concorrência do banco. Exclusões em cascata sobre grandes volumes são operações potencialmente caras exatamente por isso.</div>
+</div>
+    </section>
+    <section class="sec-s2"><h4>🛠️ Fundamentos Técnicos e Referências</h4><div class="legal"><div class="legal-title">📘 Regra de Integridade Referencial (C. J. Date, Introdução a Sistemas de Bancos de Dados)</div><p><em>"O banco de dados <mark>não deve conter</mark> quaisquer valores de <mark>chave estrangeira não correspondentes</mark> — isto é, todo valor de chave estrangeira deve corresponder a um valor de <mark>chave primária existente</mark> na relação referenciada."</em></p><div class="explicacao">É a regra de ouro do relacionamento entre tabelas: FK órfã é proibida. O SGBD a impõe automaticamente quando a FOREIGN KEY é declarada — sem depender de código da aplicação.</div></div>
+<div class="legal"><div class="legal-title">📗 Chave Estrangeira e cláusula FOREIGN KEY (Elmasri & Navathe, Sistemas de Banco de Dados, 6ª ed.)</div><p><em>"As chaves estrangeiras são atributos ou conjuntos de atributos em uma tabela que <mark>referenciam a chave primária de outra tabela</mark>. A cláusula FOREIGN KEY é usada no SQL para implementar relacionamentos entre tabelas, <mark>garantindo a integridade referencial</mark>: o SGBD <mark>verifica automaticamente</mark> se os valores inseridos ou modificados correspondem a valores válidos na tabela de origem, e impede que um registro referenciado seja excluído — <mark>a menos que se definam ações como ON DELETE CASCADE</mark>."</em></p><div class="explicacao">Dois automatismos: (1) inserção/alteração de FK só com valor existente no pai; (2) exclusão do pai bloqueada OU propagada conforme a ação referencial declarada (CASCADE, SET NULL, SET DEFAULT, RESTRICT/NO ACTION).</div></div>
+</section>
+    <section class="sec-s3"><h4>📊 Tabela(s) Comparativa(s)</h4><div class="compilado-box">
+<table class="comp"><thead><tr><th>Ação referencial</th><th>Ao excluir o registro PAI…</th></tr></thead><tbody>
+<tr><td><strong>ON DELETE CASCADE</strong></td><td>Linhas filhas que o referenciam são <strong>automaticamente excluídas</strong></td></tr>
+<tr><td><strong>ON DELETE SET NULL</strong></td><td>FK das filhas vira <strong>NULL</strong> (coluna precisa aceitar nulo)</td></tr>
+<tr><td><strong>ON DELETE SET DEFAULT</strong></td><td>FK das filhas recebe o <strong>valor padrão</strong> definido</td></tr>
+<tr><td><strong>RESTRICT / NO ACTION</strong></td><td>Exclusão do pai é <strong>bloqueada</strong> enquanto existirem filhas</td></tr>
+</tbody></table>
+<table class="comp"><thead><tr><th>Mecanismo</th><th>Serve para</th><th>Garante integridade referencial?</th></tr></thead><tbody>
+<tr><td><strong>FOREIGN KEY</strong></td><td>Vincular tabelas e impor integridade referencial</td><td><strong>SIM — é o mecanismo padrão</strong></td></tr>
+<tr><td>View</td><td>Visualização simplificada e segurança de acesso</td><td>Não</td></tr>
+<tr><td>Índice</td><td>Acelerar consultas</td><td>Não</td></tr>
+<tr><td>Trigger</td><td>Reagir a eventos com código (validações genéricas/semânticas)</td><td>Não é a restrição em si</td></tr>
+<tr><td>Stored procedure</td><td>Executar blocos de código no servidor</td><td>Não é a restrição em si</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s4"><h4>⚠️ Pegadinhas da Banca</h4><div class="dicas-box">
+<div class="dica-item">💡 <strong>"Bloqueios só na tabela pai durante o cascade" — a pegadinha que você levou.</strong> FALSO: a exclusão em cascata bloqueia também as linhas afetadas da tabela filha (elas são excluídas na mesma transação), podendo impactar a concorrência. Alternativa que promete cascade "sem afetar a concorrência" está errada.</div>
+<div class="dica-item">💡 <strong>Direção do CASCADE.</strong> ON DELETE CASCADE propaga do PAI para as FILHAS. Excluir uma fiscalização (filha) NÃO exclui a empresa (pai). A banca adora inverter a seta.</div>
+<div class="dica-item">💡 <strong>"Índice garante integridade" — seu outro erro no tema.</strong> Índice acelera consulta; não impede FK órfã. Para integridade referencial, a resposta é sempre <strong>chave estrangeira</strong>.</div>
+<div class="dica-item">💡 <strong>Trigger "pode", FK "é".</strong> A banca oferece triggers/procedures como alternativa sedutora porque eles PODEM validar. Mas a forma nativa, padrão e performática de impor integridade referencial é a restrição FOREIGN KEY — é ela que a questão de "garantia" pede.</div>
+</div></section>
+    <section class="sec-s5"><h4>🔄 Pontos de Confusão</h4><div class="confuse-box">
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "PK e FK são a mesma coisa em tabelas diferentes."<br>→ <span class="right-label">✅ Correto:</span> PK identifica unicamente a linha NA PRÓPRIA tabela; FK REFERENCIA a PK de outra tabela para criar o vínculo (e pode se repetir na tabela filha).</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Integridade referencial = integridade de entidade."<br>→ <span class="right-label">✅ Correto:</span> Integridade de <strong>entidade</strong>: PK não pode ser nula nem repetida. Integridade <strong>referencial</strong>: FK deve apontar para PK existente. Integridade de <strong>domínio</strong>: valores dentro do tipo/faixa permitidos.</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "CASCADE e RESTRICT fazem o mesmo, só muda a ordem."<br>→ <span class="right-label">✅ Correto:</span> São opostos: CASCADE <strong>propaga</strong> a exclusão às filhas; RESTRICT <strong>impede</strong> a exclusão do pai enquanto houver filhas.</div>
+<table class="confuse-comp"><thead><tr><th>Parece…</th><th>Mas é…</th></tr></thead><tbody>
+<tr><td>"Excluir empresa mantém as fiscalizações para histórico"</td><td>Só se a ação fosse SET NULL/SET DEFAULT — com CASCADE, as filhas são excluídas</td></tr>
+<tr><td>"Trigger é a forma padrão de integridade referencial"</td><td>FOREIGN KEY é o mecanismo padrão; trigger é genérico e menos performático</td></tr>
+<tr><td>"Cascade não afeta a concorrência"</td><td>Afeta: bloqueios se estendem às linhas filhas excluídas na mesma transação</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s6"><h4>📌 Resumo do Capítulo</h4><div class="resumo-box"><ul>
+<li>📌 <strong>FK referencia a PK</strong> de outra tabela — é o mecanismo padrão do SQL para impor <strong>integridade referencial</strong> (FK órfã é proibida).</li>
+<li>📌 O SGBD verifica automaticamente inserções/alterações de FK e controla a exclusão do pai conforme a <strong>ação referencial</strong>.</li>
+<li>📌 <strong>ON DELETE CASCADE</strong>: excluiu o pai → filhas excluídas automaticamente. Direção: pai → filhas, nunca o contrário.</li>
+<li>📌 Cascade bloqueia pai E filhas na mesma transação — impacta, sim, a concorrência.</li>
+<li>📌 Views (visualizar/segurança), índices (desempenho), triggers/procedures (código genérico) NÃO são a garantia de integridade referencial.</li>
+<li>📌 🧠 View Vê · Índice Acelera · Trigger Reage · Procedure Executa · <strong>FK Fiscaliza o vínculo</strong>.</li>
+</ul></div></section>
+  </details>
+  <div class="rev-check"><label><input type="checkbox" class="rev-cb"> Capítulo revisado</label></div>
+</article>
+
+<article class="chapter-card" id="cap7">
+  <header class="ch-header">
+    <span class="ch-num">7</span>
+    <span class="ch-title">Modelagem ER — Entidades Fracas, Relacionamentos Identificados e Pé de Galinha</span>
+    <span class="badge g-media">🟠 Alguns erros</span>
+  </header>
+  <div class="ch-meta">
+    <span>📂 TI — Banco de Dados · Conceitos e Fundamentos de Modelo Relacional</span>
+    <span>✏️ 1 erro(s) na origem deste capítulo</span>
+  </div>
+  <details class="ch-body" open>
+    <summary>Recolher capítulo</summary>
+    <section class="sec-s1"><h4>📖 O que você precisa saber</h4>
+      <div class="conteudo-box">
+<p>Na modelagem entidade-relacionamento, uma <strong>entidade forte</strong> existe por si só — tem chave primária própria e independente (ex.: <em>Pedido</em>, com sua <em>idPed</em>). Uma <strong>entidade fraca</strong> depende de outra para ser identificada: sua chave primária <strong>inclui a chave primária da entidade forte</strong> da qual depende (ex.: <em>ItemPedido</em>, cuja PK é composta por <em>idPed</em> + número do item). Dessa dependência nasce a classificação dos relacionamentos: um <strong>relacionamento identificado</strong> existe quando a chave primária da entidade forte é incluída <strong>na chave primária</strong> da entidade fraca; um <strong>relacionamento não-identificado</strong> existe quando a PK da entidade forte entra na outra entidade apenas como FK comum, <strong>fora da chave primária</strong>. Esse foi exatamente o núcleo da questão que você errou: <em>idPed</em>, FK em <em>ItemPedido</em>, <strong>faz parte da PK</strong> de ItemPedido — logo o relacionamento Pedido–ItemPedido é identificado, e a segunda asserção é a <strong>justificativa correta</strong> da primeira.</p>
+<p>O diagrama usado é a notação <strong>pé de galinha (crow's foot)</strong>, e ela tem uma regra de leitura que a banca explora: os relacionamentos são representados por <strong>linhas</strong> (somente relacionamentos binários), e a cardinalidade é lida por dois símbolos em cada extremidade — <strong>o símbolo mais próximo do retângulo (entidade) representa a cardinalidade MÁXIMA; o mais distante representa a MÍNIMA</strong>. Os símbolos: traço "|" = um; círculo "0" = zero; "pé de galinha" = muitos. E a <strong>cardinalidade mínima</strong> carrega significado: mínimo <strong>1</strong> = associação <strong>obrigatória</strong>; mínimo <strong>0</strong> = associação <strong>opcional</strong>. No diagrama da prova, o traço no lado da entidade Pedido indicava mínimo 1 — Pedido obrigatório, entidade forte; ItemPedido, com a PK do Pedido dentro da própria PK, entidade fraca.</p>
+<p>Sobre o formato <strong>asserção-razão</strong> ("I PORQUE II"), muito usado pelas bancas: avalie cada proposição isoladamente (I é verdadeira? II é verdadeira?) e SÓ DEPOIS o nexo — II é a causa/condição que justifica I? Na questão, II (FK compondo a PK da entidade fraca) é precisamente a <em>definição</em> que torna I verdadeira (relacionamento identificado) — V + V com justificativa correta. Você marcou "II falsa" porque, sob pressão, é fácil duvidar de que a FK possa integrar a PK. Grave: em entidade fraca, <strong>FK dentro da PK é a regra</strong>, não a exceção. 🧠 <strong>Mnemônico "Identificado = ID emprestado"</strong>: a entidade fraca <em>empresta</em> o ID do pai para compor a própria identidade. Esse arranjo é o mesmo que você viu no <a href="#cap6">Cap. 6</a>: FK com papel estrutural na tabela filha.</p>
+</div>
+    </section>
+    <section class="sec-s2"><h4>🛠️ Fundamentos Técnicos e Referências</h4><div class="legal"><div class="legal-title">📘 Relacionamento identificado × não-identificado (literatura de modelagem de dados)</div><p><em>"Um <mark>relacionamento identificado</mark> existe quando a chave primária da entidade forte é <mark>incluída na chave primária</mark> da entidade fraca. Por outro lado, um <mark>relacionamento não-identificado</mark> existe quando a chave primária da entidade forte é incluída na entidade fraca, <mark>mas não como parte da chave primária</mark>."</em></p><div class="explicacao">O critério é UM só: ONDE a FK entra. Dentro da PK → identificado (entidade fraca identificada pelo pai). Fora da PK → não-identificado (dependência apenas referencial). Não importa o nome ou o desenho — importa a composição da chave.</div></div>
+<div class="legal"><div class="legal-title">📗 Notação pé de galinha (crow's foot) — leitura de cardinalidades</div><p><em>"Relacionamentos são representados por <mark>linhas</mark>; somente <mark>relacionamentos binários</mark> são representados. O símbolo <mark>mais próximo</mark> do retângulo (entidade) representa a cardinalidade <mark>máxima</mark>, e o símbolo <mark>mais distante</mark> representa a cardinalidade <mark>mínima</mark>. Quando a cardinalidade mínima é <mark>um</mark>, a associação é <mark>obrigatória</mark>; quando é <mark>zero</mark>, a associação é <mark>opcional</mark>."</em></p><div class="explicacao">Regra de leitura em dois passos: (1) perto do retângulo = máxima; longe = mínima; (2) mínimo 1 = obrigatório, mínimo 0 = opcional. Símbolos: | (um), 0 (zero), pé de galinha (muitos).</div></div>
+</section>
+    <section class="sec-s3"><h4>📊 Tabela(s) Comparativa(s)</h4><div class="compilado-box">
+<table class="comp"><thead><tr><th>Aspecto</th><th>Relacionamento identificado</th><th>Relacionamento não-identificado</th></tr></thead><tbody>
+<tr><td>Posição da FK na entidade dependente</td><td><strong>Dentro da PK</strong> (PK composta)</td><td>Fora da PK (FK comum)</td></tr>
+<tr><td>Entidade dependente</td><td>Fraca — identificada pelo pai</td><td>Independente para identificação</td></tr>
+<tr><td>Exemplo clássico</td><td>Pedido → ItemPedido (idPed na PK do item)</td><td>Cliente → Pedido (idCliente só como FK)</td></tr>
+</tbody></table>
+<table class="comp"><thead><tr><th>Símbolo (crow's foot)</th><th>Significado</th></tr></thead><tbody>
+<tr><td>| (traço)</td><td>Um</td></tr>
+<tr><td>0 (círculo)</td><td>Zero</td></tr>
+<tr><td>Pé de galinha (三 ramificações)</td><td>Muitos</td></tr>
+<tr><td><strong>Posição próxima ao retângulo</strong></td><td>Cardinalidade <strong>máxima</strong></td></tr>
+<tr><td><strong>Posição distante do retângulo</strong></td><td>Cardinalidade <strong>mínima</strong> (1 = obrigatória; 0 = opcional)</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s4"><h4>⚠️ Pegadinhas da Banca</h4><div class="dicas-box">
+<div class="dica-item">💡 <strong>Duvidar de FK dentro da PK — seu erro na questão.</strong> A banca aposta que o candidato ache "estranho" uma chave estrangeira compor a chave primária. Em entidade fraca isso é a REGRA (PK composta: PK do pai + discriminador). Se a FK está na PK, o relacionamento é identificado — sem drama.</div>
+<div class="dica-item">💡 <strong>Inverter máxima e mínima no pé de galinha.</strong> Perto do retângulo = MÁXIMA; longe = MÍNIMA. A banca monta alternativas trocando as posições. Releia o diagrama com essa régua antes de julgar qualquer asserção.</div>
+<div class="dica-item">💡 <strong>Asserção-razão: julgue em 3 tempos.</strong> (1) I é V ou F? (2) II é V ou F? (3) II justifica I? Só existe "justificativa correta" se AMBAS forem verdadeiras E houver nexo causal/definicional. Não pule a etapa 3.</div>
+<div class="dica-item">💡 <strong>"Somente binários" no crow's foot.</strong> Detalhe decorativo que vira item de prova: a notação pé de galinha representa apenas relacionamentos binários — relacionamentos ternários precisam ser decompostos.</div>
+</div></section>
+    <section class="sec-s5"><h4>🔄 Pontos de Confusão</h4><div class="confuse-box">
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Entidade fraca = entidade com FK."<br>→ <span class="right-label">✅ Correto:</span> Ter FK é comum a quase toda tabela relacionada. Fraca é a entidade cuja <strong>PK inclui a PK do pai</strong> — sem o pai, ela nem se identifica.</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "Relacionamento identificado = relacionamento obrigatório (mínimo 1)."<br>→ <span class="right-label">✅ Correto:</span> São eixos diferentes: identificado/não-identificado = FK dentro/fora da PK; obrigatório/opcional = cardinalidade mínima 1/0.</div>
+<div class="confuse-item"><span class="wrong-label">❌ Confusão:</span> "O símbolo mais distante do retângulo é a máxima."<br>→ <span class="right-label">✅ Correto:</span> É o contrário: <strong>próximo = máxima; distante = mínima</strong>.</div>
+<table class="confuse-comp"><thead><tr><th>Parece…</th><th>Mas é…</th></tr></thead><tbody>
+<tr><td>FK compondo a PK = erro de modelagem</td><td>Padrão correto de entidade fraca / relacionamento identificado</td></tr>
+<tr><td>Item de pedido como entidade forte independente</td><td>Entidade fraca — só existe e se identifica com o Pedido</td></tr>
+<tr><td>"II verdadeira mas sem relação com I"</td><td>Quando II é a própria DEFINIÇÃO da condição de I, II é justificativa correta</td></tr>
+</tbody></table>
+</div></section>
+    <section class="sec-s6"><h4>📌 Resumo do Capítulo</h4><div class="resumo-box"><ul>
+<li>📌 Entidade forte: PK própria; entidade fraca: <strong>PK inclui a PK da forte</strong> (PK composta).</li>
+<li>📌 Relacionamento <strong>identificado</strong>: PK do pai DENTRO da PK da fraca; <strong>não-identificado</strong>: FK fora da PK.</li>
+<li>📌 Crow's foot: linhas, só binários; <strong>próximo do retângulo = máxima; distante = mínima</strong>.</li>
+<li>📌 Cardinalidade mínima 1 = associação obrigatória; 0 = opcional.</li>
+<li>📌 Asserção-razão: julgue I, julgue II, depois o nexo — "justificativa correta" exige V + V + causa.</li>
+<li>📌 🧠 <strong>Identificado = ID emprestado</strong>: a fraca toma o ID do pai para compor a própria identidade.</li>
+</ul></div></section>
+  </details>
+  <div class="rev-check"><label><input type="checkbox" class="rev-cb"> Capítulo revisado</label></div>
+</article>
+
+<div class="arsenal-block" id="arsenal">
+<h2>🛡️ Arsenal Anti-Banca — Revisão Consolidada</h2>
+<div class="arsenal-section">
+<h3>📊 Tabelas Comparativas Consolidadas</h3>
+
+<table class="comp"><thead><tr><th>Se o enunciado fala em…</th><th>O conceito é…</th></tr></thead><tbody>
+<tr><td>Volume misto + machine learning + insights para o negócio</td><td><strong>Data Science</strong></td></tr>
+<tr><td>Visões históricas/atuais/preditivas por extrapolação simples</td><td><strong>Business Intelligence</strong></td></tr>
+<tr><td>Dados grandes demais para ferramentas tradicionais (5 Vs)</td><td><strong>Big Data</strong></td></tr>
+<tr><td>Autoridade, controle, decisão e responsabilidade sobre dados</td><td><strong>Governança de Dados</strong></td></tr>
+<tr><td>Comitê de representantes de várias áreas deliberando</td><td><strong>Governança colegiada</strong></td></tr>
+<tr><td>Uma única unidade impondo políticas uniformes</td><td><strong>Governança centralizada</strong></td></tr>
+<tr><td>TI cuida da infraestrutura; negócio define regras</td><td><strong>Governança compartilhada</strong></td></tr>
+<tr><td>Avaliação criteriosa de fontes, método e viés</td><td><strong>Leitura e questionamento crítico</strong> (data literacy)</td></tr>
+<tr><td>Model card + logs + explicações compreensíveis</td><td><strong>Governança de IA</strong> (transparência/explicabilidade/accountability)</td></tr>
+<tr><td>Garantir que FK aponte para PK existente</td><td><strong>Integridade referencial → FOREIGN KEY</strong></td></tr>
+<tr><td>Excluir pai apaga filhas automaticamente</td><td><strong>ON DELETE CASCADE</strong></td></tr>
+<tr><td>PK do pai dentro da PK da dependente</td><td><strong>Entidade fraca / relacionamento identificado</strong></td></tr>
+</tbody></table>
+
+</div>
+<div class="arsenal-section">
+<h3>⚠️ Pegadinhas por Tema</h3>
+
+<div class="dicas-box">
+<div class="dica-item">⚠️ <strong>Ciclo de Sêmola</strong>: rol fechado — manuseio, armazenamento, transporte, descarte. "Criação" está dentro do manuseio; "confinamento" não existe.</div>
+<div class="dica-item">⚠️ <strong>DS × BI</strong>: se há ML + insights, é Data Science; BI prevê por extrapolação simples do histórico.</div>
+<div class="dica-item">⚠️ <strong>Big Data</strong>: lida com volume; não é definido por "extrair insights".</div>
+<div class="dica-item">⚠️ <strong>Governança</strong>: "padrões centrais + autonomia local" com comitê multiárea votando = colegiada (não federada, não centralizada). E a banca julga pelo rol do edital.</div>
+<div class="dica-item">⚠️ <strong>Data literacy</strong>: entre o gênero (fluência) e a espécie (questionamento crítico), marque a espécie que casa com o enunciado.</div>
+<div class="dica-item">⚠️ <strong>IA</strong>: publicar código-fonte ≠ transparência; acurácia ≠ governança; explicação via SQL ≠ explicabilidade.</div>
+<div class="dica-item">⚠️ <strong>Cascade</strong>: propaga do pai para as filhas e bloqueia AMBAS as tabelas — afeta a concorrência.</div>
+<div class="dica-item">⚠️ <strong>Integridade referencial</strong>: a resposta é FOREIGN KEY — não view, não índice, não trigger, não procedure.</div>
+<div class="dica-item">⚠️ <strong>Crow's foot</strong>: perto do retângulo = máxima; longe = mínima; mínimo 1 = obrigatório, 0 = opcional.</div>
+</div>
+
+</div>
+<div class="arsenal-section">
+<h3>🔄 Confusões Consolidadas entre Temas</h3>
+
+<div class="confuse-box">
+<div class="confuse-item"><span class="wrong-label">❌</span> Ciclo da informação (Sêmola) × <span class="right-label">✅</span> ciclo dos dados (DAMA) — contexto de segurança × gestão de dados.</div>
+<div class="confuse-item"><span class="wrong-label">❌</span> Governança × <span class="right-label">✅</span> gestão de dados — decidir/controlar × executar.</div>
+<div class="confuse-item"><span class="wrong-label">❌</span> Colegiada × <span class="right-label">✅</span> federada — colegiado de representantes × time central próprio.</div>
+<div class="confuse-item"><span class="wrong-label">❌</span> Data literacy × <span class="right-label">✅</span> data fluency — alfabetização (parte) × fluência (todo).</div>
+<div class="confuse-item"><span class="wrong-label">❌</span> Transparência × <span class="right-label">✅</span> explicabilidade — como o sistema funciona × por que decidiu assim (compreensível ao afetado).</div>
+<div class="confuse-item"><span class="wrong-label">❌</span> Integridade de entidade × <span class="right-label">✅</span> referencial — PK única e não nula × FK apontando para PK existente.</div>
+<div class="confuse-item"><span class="wrong-label">❌</span> Entidade com FK × <span class="right-label">✅</span> entidade fraca — FK comum × FK DENTRO da PK.</div>
+</div>
+
+</div>
+</div>
+<footer>
+  Livro Didático de Erros · Edição Editorial (v3) · 6 seções por capítulo · Gerado por livro-didatico-erros
+</footer>
+<script>function eA(){document.querySelectorAll('details.ch-body').forEach(d=>d.open=true)}
+function cA(){document.querySelectorAll('details.ch-body').forEach(d=>d.open=false)}
+function fQ(v){const s=v.toLowerCase();document.querySelectorAll('.chapter-card').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(s)?'':'none'})}
+function tT(){document.body.classList.toggle('dark');document.getElementById('tb').textContent=document.body.classList.contains('dark')?'☀️ Papel':'🌙 Noturno'}
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=((h.scrollTop/(h.scrollHeight-h.clientHeight))*100)+'%'});
+document.querySelectorAll('.rev-cb').forEach(cb=>{cb.addEventListener('change',function(){this.closest('.chapter-card').classList.toggle('reviewed',this.checked)})});</script>
+</body></html>
